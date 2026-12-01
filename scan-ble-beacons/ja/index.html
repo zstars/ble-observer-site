@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AndroidスマホでiBeacon・Eddystoneビーコンをスキャンする方法：IDと電池残量を確認</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="AndroidスマホでiBeacon・Eddystoneビーコンをスキャンし、UUID・major・minorなどのIDと電池残量を確認する方法。メーカーのアプリも接続も不要で、建物内のビーコン点検にも使えます。">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ja/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ja/">
+<link rel="alternate" hreflang="ko" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ko/">
+<link rel="alternate" hreflang="id" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/id/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AndroidスマホでiBeacon・Eddystoneビーコンをスキャンする方法：IDと電池残量を確認">
+<meta property="og:description" content="AndroidスマホでiBeacon・Eddystoneビーコンをスキャンし、UUID・major・minorなどのIDと電池残量を確認する方法。メーカーのアプリも接続も不要で、建物内のビーコン点検にも使えます。">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ja/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AndroidスマホでiBeacon・Eddystoneビーコンをスキャンする方法：IDと電池残量を確認", "description": "AndroidスマホでiBeacon・Eddystoneビーコンをスキャンし、UUID・major・minorなどのIDと電池残量を確認する方法。メーカーのアプリも接続も不要で、建物内のビーコン点検にも使えます。", "inLanguage": "ja", "datePublished": "2026-11-22", "url": "https://zstars.github.io/ble-observer-site/scan-ble-beacons/ja/", "about": {"@type": "SoftwareApplication", "name": "BLE Observer", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../../">BLE Observer</a> · <a href="../" hreflang="en">English</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../pt-br/" hreflang="pt-BR">Português</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a> · <a href="../../privacy/">プライバシーポリシー</a></nav>
+<article>
+<h1>AndroidスマホでiBeacon・Eddystoneビーコンをスキャンする方法：IDと電池残量を確認</h1>
+<p>お店や美術館、オフィスにビーコンを設置した、あるいはテスト用のビーコンが届いたばかりで、ちゃんとアドバタイズしているか、どんな識別子か、電池があとどれくらい残っているかを確認したい。そんなとき、メーカーのアプリも接続も必要ありません。ビーコンは識別子をBluetooth LEで発信していて、スマホでそれを受信できます。電池残量を発信するのは一部だけで、Eddystoneのテレメトリー（TLM）を送信するビーコンです。</p>
+<h2>よく見かける3つの形式</h2>
+<div class="tw"><table><thead><tr><th>形式</th><th>策定</th><th>発信する内容</th></tr></thead><tbody><tr><td><strong>iBeacon</strong></td><td>Apple</td><td>UUID、<strong>major</strong>と<strong>minor</strong>の番号、1 mでの想定電力</td></tr><tr><td><strong>Eddystone</strong></td><td>Google</td><td>複数のフレームタイプ：<strong>UID</strong>（ネームスペースとインスタンス）、<strong>URL</strong>、<strong>TLM</strong>（テレメトリー）、<strong>EID</strong>（暗号化され、変化する識別子）</td></tr><tr><td><strong>AltBeacon</strong></td><td>オープンな仕様</td><td>識別子と基準電力（iBeaconに似た形式）</td></tr></tbody></table></div>
+<p>多くのビーコンは複数の形式を送信します。たとえば、iBeaconとEddystone-TLMを交互に送ります。</p>
+<h2>BLE Observerでの手順</h2>
+<ol><li>ビーコンの近くで<strong>セッションを開始</strong>します。無料版は最大30分です。</li><li><strong>List</strong>（リスト）ビューで、名前のあるデバイスとは別の<strong>Beacons</strong>（ビーコン）セクションまでスクロールします。</li><li><strong>1つをタップ</strong>すると、アドバタイズから解読した内容が表示されます。<ul><li><strong>iBeacon：</strong> UUID、major、minor、1 mでの電力。アプリが把握しているAppleのサンプルUUID（74278BDA-…）であれば、Listにそう表示されます。汎用のビーコンによく使われています。</li><li><strong>Eddystone-UID：</strong> ネームスペースとインスタンス。</li><li><strong>Eddystone-URL：</strong> 発信しているアドレス。アプリは表示しますが、開くことはありません。</li><li><strong>Eddystone-TLM：</strong> 電池（ミリボルト）、温度、これまでに送信したアドバタイズの数、電源が入ってからの時間。</li></ul></li><li><strong>間隔は注意して読み取ってください</strong>。<strong>typical interval</strong>（標準的な間隔）は、スマホが受信したアドバタイズの間の平均時間です。Androidは常に受信しているわけではなく一部を取りこぼすため、通常は設定された間隔より長くなります。設定値を測定するものではありません。</li><li>複数のビーコンを見分けるには、<strong>ライブマップを見ながら歩きます</strong>。たいていは、目の前にあるビーコンが最も強く受信されます。</li></ol>
+<figure><img src="beacons.png" alt="Listビューのビーコン一覧（シミュレーションのビーコン）。" width="540" height="960" loading="lazy"><figcaption>Listビューのビーコン一覧（シミュレーションのビーコン）。</figcaption></figure>
+<figure><img src="detail.png" alt="シミュレーションのEddystoneビーコンの詳細：識別子、電池、温度、稼働時間。" width="540" height="960" loading="lazy"><figcaption>シミュレーションのEddystoneビーコンの詳細：識別子、電池、温度、稼働時間。</figcaption></figure>
+<h2>建物内のすべてのビーコンを点検する</h2>
+<p>大規模な設置の場合は、建物内を歩きながらセッションを記録し、部屋ごとに<strong>mark</strong>（マーク）を付けます。その後、ProでExcelまたはCSVにエクスポートし、<strong>pseudonyms（仮名化）をオフ</strong>にします。仮名化は初期設定でオンになっていて、識別子を <code>BEACON-001</code> のようなコードに置き換えます。<strong>Beacons</strong>シートには、ビーコンごとに1行で次の内容が入っています。</p>
+<ul><li>形式とその識別子（UUID・major・minor、またはネームスペースとインスタンス）</li><li>テレメトリーを送信している場合は、電池、温度、アドバタイズの数、稼働時間</li><li>申告された電力と、受信信号の中央値</li></ul>
+<p><strong>Devices</strong>シートには、各アドレスがどのマークで受信されたかが入っています。エクスポート時に1つのマークだけを選ぶこともできます。</p>
+<p>自分の管理リストと照らし合わせれば、受信されなかったビーコン、電池が少ないビーコン、工場出荷時のUUIDのままのビーコンがわかります。受信されなかったことは、電源が切れている証明にはなりません。</p>
+<h2>できないこと</h2>
+<ul><li><strong>ビーコンの設定はできません</strong>。アプリは聞くだけで、デバイスに書き込むことはありません。UUID、間隔、電力を変更するには、メーカーのアプリを使ってください。</li><li><strong>EddystoneのURLは開きません</strong>。外部サービスに接続することもありません。</li><li><strong>Eddystone-EIDは復号しません</strong>。この識別子は、所有者だけが解決できるように設計されています。</li><li><strong>距離（メートル）はおおよその目安です</strong>。信号からわかるのは近い・中間・遠いであって、正確な位置ではありません。</li></ul>
+<p class="note">BLE Observerは<a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=ja&amp;referrer=utm_source%3Dguide_scan_ble_beacons_ja">Google Play</a>で無料で入手できます（Android 13以降、全世界で提供）。長時間のセッションとエクスポート向けに、買い切りのProがあります。</p>
+</article>
+<aside class="more"><h2>関連記事</h2><ul><li><a href="../../export-ble-to-excel/ja/">BLEスキャン結果をExcel・CSVに書き出す</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>

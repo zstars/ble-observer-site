@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como escanear beacons iBeacon e Eddystone com o celular Android: IDs e bateria</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="Veja no celular Android se seus beacons iBeacon, Eddystone e AltBeacon estão transmitindo, com UUID, major, minor e a bateria, sem o app do fabricante.">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/pt-br/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ja/">
+<link rel="alternate" hreflang="ko" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ko/">
+<link rel="alternate" hreflang="id" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/id/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como escanear beacons iBeacon e Eddystone com o celular Android: IDs e bateria">
+<meta property="og:description" content="Veja no celular Android se seus beacons iBeacon, Eddystone e AltBeacon estão transmitindo, com UUID, major, minor e a bateria, sem o app do fabricante.">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/scan-ble-beacons/pt-br/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Como escanear beacons iBeacon e Eddystone com o celular Android: IDs e bateria", "description": "Veja no celular Android se seus beacons iBeacon, Eddystone e AltBeacon estão transmitindo, com UUID, major, minor e a bateria, sem o app do fabricante.", "inLanguage": "pt-BR", "datePublished": "2026-11-22", "url": "https://zstars.github.io/ble-observer-site/scan-ble-beacons/pt-br/", "about": {"@type": "SoftwareApplication", "name": "BLE Observer", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../../">BLE Observer</a> · <a href="../" hreflang="en">English</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a> · <a href="../../privacy/">Política de privacidade</a></nav>
+<article>
+<h1>Como escanear beacons iBeacon e Eddystone com o celular Android: IDs e bateria</h1>
+<p>Você instalou beacons em uma loja, um museu ou um escritório, ou acabou de receber um para teste, e quer verificar se ele está transmitindo, com quais identificadores e quanta bateria ainda tem. Você não precisa do app do fabricante nem de uma conexão. Os beacons transmitem seus identificadores por Bluetooth LE, e o seu celular consegue ouvi-los. Só alguns transmitem a bateria: os que enviam telemetria Eddystone (TLM).</p>
+<h2>Os três formatos que você vai encontrar</h2>
+<div class="tw"><table><thead><tr><th>Formato</th><th>Definido por</th><th>O que transmite</th></tr></thead><tbody><tr><td><strong>iBeacon</strong></td><td>Apple</td><td>Um UUID, um número <strong>major</strong> e um <strong>minor</strong>, e a potência esperada a 1 m</td></tr><tr><td><strong>Eddystone</strong></td><td>Google</td><td>Vários tipos de frame: <strong>UID</strong> (namespace e instância), <strong>URL</strong>, <strong>TLM</strong> (telemetria) e <strong>EID</strong> (um identificador criptografado que muda)</td></tr><tr><td><strong>AltBeacon</strong></td><td>Especificação aberta</td><td>Um identificador e a potência de referência, parecido com o iBeacon</td></tr></tbody></table></div>
+<p>Muitos beacons enviam mais de um, por exemplo iBeacon e Eddystone-TLM alternadamente.</p>
+<h2>Passo a passo com o BLE Observer</h2>
+<ol><li><strong>Inicie uma sessão</strong> perto dos beacons. A versão grátis dura até 30 minutos.</li><li><strong>Na visualização List</strong> (lista), role até a seção <strong>Beacons</strong>, separada dos dispositivos com nome.</li><li><strong>Toque em um</strong> para ver o conteúdo, decodificado a partir do anúncio:<ul><li><strong>iBeacon:</strong> UUID, major, minor e potência a 1 m. Se for o UUID de exemplo da Apple que o app conhece (74278BDA-…), a List avisa: ele é comum em beacons genéricos.</li><li><strong>Eddystone-UID:</strong> namespace e instância.</li><li><strong>Eddystone-URL:</strong> o endereço que ele transmite. O app mostra, mas nunca abre.</li><li><strong>Eddystone-TLM:</strong> bateria em milivolts, temperatura, quantos anúncios já enviou e há quanto tempo está ligado.</li></ul></li><li><strong>Leia o intervalo com cuidado.</strong> O <strong>typical interval</strong> (intervalo típico) é o tempo médio entre os anúncios que o celular ouviu. O Android não escuta o tempo todo e perde alguns, então ele costuma ser maior que o configurado: não serve para medi-lo.</li><li><strong>Ande com o mapa ao vivo</strong> para distinguir vários beacons: o que está na sua frente costuma ser o mais forte.</li></ol>
+<figure><img src="beacons.png" alt="Beacons na visualização List, com beacons simulados." width="540" height="960" loading="lazy"><figcaption>Beacons na visualização List, com beacons simulados.</figcaption></figure>
+<figure><img src="detail.png" alt="Os detalhes de um beacon Eddystone simulado: identificador, bateria, temperatura e tempo ligado." width="540" height="960" loading="lazy"><figcaption>Os detalhes de um beacon Eddystone simulado: identificador, bateria, temperatura e tempo ligado.</figcaption></figure>
+<h2>Auditar todos os beacons de um prédio</h2>
+<p>Para uma instalação grande, grave uma sessão enquanto percorre o prédio e adicione uma <strong>marca</strong> ("Mark") em cada sala. Depois, com o Pro, exporte para Excel ou CSV e <strong>desative os pseudônimos</strong>: eles vêm ativados por padrão e trocam os identificadores por códigos como <code>BEACON-001</code>. A planilha <strong>Beacons</strong> tem uma linha por beacon com:</p>
+<ul><li>o formato e seus identificadores (UUID, major e minor, ou namespace e instância);</li><li>bateria, temperatura, contagem de anúncios e tempo ligado, se ele enviar telemetria;</li><li>a potência declarada e a mediana do sinal recebido.</li></ul>
+<p>A planilha <strong>Devices</strong> (dispositivos) diz em quais marcas cada endereço foi ouvido, e ao exportar você também pode escolher uma única marca.</p>
+<p>Compare com a sua própria lista para ver quais beacons não foram ouvidos, quais estão com bateria baixa e quais ainda têm um UUID de fábrica. Não ouvir um beacon não prova que ele está desligado.</p>
+<h2>O que ele não faz</h2>
+<ul><li><strong>Não configura beacons.</strong> O app só escuta: nunca escreve em um dispositivo. Para mudar o UUID, o intervalo ou a potência, use o app do fabricante.</li><li><strong>Não abre URLs do Eddystone</strong> nem contata nenhum serviço externo.</li><li><strong>Não descriptografa o Eddystone-EID.</strong> Esse identificador foi feito para ser resolvido só pelo dono.</li><li><strong>Os metros são só uma indicação.</strong> O sinal diz perto, médio ou longe, não uma posição exata.</li></ul>
+<p class="note">O BLE Observer é grátis no <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=pt-BR&amp;referrer=utm_source%3Dguide_scan_ble_beacons_pt_br">Google Play</a> (Android 13 ou superior; disponível no mundo todo), com um Pro de pagamento único para sessões longas e exportações.</p>
+</article>
+<aside class="more"><h2>Leia também</h2><ul><li><a href="../../export-ble-to-excel/pt-br/">Exportar um escaneamento BLE para Excel ou CSV</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por qué la señal Bluetooth del móvil salta aunque nada se mueva: un Galaxy y un Pixel, frente a frente</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="Un Galaxy S25 Ultra y un Pixel 9 quietos, grabados: por qué el RSSI de Bluetooth LE salta hasta 18 dB sin que nada se mueva, y cómo leerlo igualmente.">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/ble-signal-jumps/es/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/ble-signal-jumps/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/ble-signal-jumps/es/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/ble-signal-jumps/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Por qué la señal Bluetooth del móvil salta aunque nada se mueva: un Galaxy y un Pixel, frente a frente">
+<meta property="og:description" content="Un Galaxy S25 Ultra y un Pixel 9 quietos, grabados: por qué el RSSI de Bluetooth LE salta hasta 18 dB sin que nada se mueva, y cómo leerlo igualmente.">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/ble-signal-jumps/es/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-es.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Por qué la señal Bluetooth del móvil salta aunque nada se mueva: un Galaxy y un Pixel, frente a frente", "description": "Un Galaxy S25 Ultra y un Pixel 9 quietos, grabados: por qué el RSSI de Bluetooth LE salta hasta 18 dB sin que nada se mueva, y cómo leerlo igualmente.", "inLanguage": "es", "datePublished": "2026-12-01", "url": "https://zstars.github.io/ble-observer-site/ble-signal-jumps/es/", "about": {"@type": "SoftwareApplication", "name": "Observador BLE", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../../#es">Observador BLE</a> · <a href="../" hreflang="en">English</a> · <a href="../../privacy/#es">Política de privacidad</a></nav>
+<article>
+<h1>Por qué la señal Bluetooth del móvil salta aunque nada se mueva: un Galaxy y un Pixel, frente a frente</h1>
+<p>Mientras hacíamos una pantalla de «buscar este aparato» para Observador BLE, una app Android que escanea Bluetooth LE, nos encontramos un problema que no esperábamos. Con el móvil plano sobre una mesa, sin moverse nada, la pantalla decía «Te acercas», luego «Te alejas», y otra vez «Te acercas». El móvil no se movía. El aire acondicionado que escuchaba, tampoco. La señal sí.</p>
+<p>Grabamos las lecturas en bruto para entender por qué. Este artículo enseña lo que dan un Samsung Galaxy S25 Ultra y un Google Pixel 9 con el mismo tipo de aparato mientras los dos están completamente quietos, por qué son tan distintos y qué supone para cualquiera que convierta el RSSI en «más cerca» o «más lejos».</p>
+<h2>Qué medimos</h2>
+<p>Cada grabación son unos 100 segundos con todos los anuncios que el móvil entregó de un aparato, con solo dos números por lectura: la hora y el RSSI en dBm. Ninguna dirección ni nombre. La app escaneaba en el modo de baja latencia de Android, el más intenso, con la pantalla encendida y la app delante. Los móviles estaban planos sobre una mesa; un vistazo al acelerómetro del Galaxy durante una grabación lo mostró completamente quieto.</p>
+<div class="tw"><table><thead><tr><th>Móvil</th><th>Aparato</th><th>Lecturas</th><th>Intervalo típico</th><th>Rango</th><th>Qué hace la señal</th></tr></thead><tbody><tr><td>Galaxy S25 Ultra, Android 16</td><td>Aire acondicionado</td><td>169 en 98 s</td><td>0,41 s</td><td>−88 a −77 dBm</td><td>Dos niveles por turnos: unos 4 s cerca de −79 y unos 7 s cerca de −85</td></tr><tr><td>Galaxy S25 Ultra, Android 16</td><td>Tele Samsung</td><td>448 en 97 s</td><td>0,16 s</td><td>−83 a −59 dBm</td><td>Tres niveles por turnos, unos 4 s cada uno: cerca de −62, −70 y −80</td></tr><tr><td>Pixel 9, Android 17</td><td>Tele Samsung</td><td>607 en 101 s</td><td>0,16 s</td><td>−75 a −60 dBm</td><td>Salta entre −61 y −67 de una lectura a la siguiente; el máximo se queda entre −60 y −62</td></tr><tr><td>Pixel 9, Android 17</td><td>Aire acondicionado</td><td>270 en 99 s</td><td>0,21 s</td><td>−95 a −80 dBm</td><td>Salta de lectura en lectura, casi siempre entre −80 y −85</td></tr></tbody></table></div>
+<p>Las grabaciones del Pixel se hicieron al día siguiente y desde otro sitio, así que los niveles no se pueden comparar entre móviles. La forma sí.</p>
+<figure class="wide"><img src="rssi-galaxy-ac.svg" alt="Lecturas del Galaxy, quieto, durante 98 segundos: la señal alterna entre dos niveles más o menos cada 12 segundos. La línea es el máximo de los últimos 10 segundos, que se mantiene plano." width="720" height="310" loading="lazy"><figcaption>Lecturas del Galaxy, quieto, durante 98 segundos: la señal alterna entre dos niveles más o menos cada 12 segundos. La línea es el máximo de los últimos 10 segundos, que se mantiene plano.</figcaption></figure>
+<p>En el Galaxy, la señal no es ruidosa en el sentido habitual. Se queda en un nivel unos 4 segundos, pasa a otro, luego a otro, y vuelve al primero unos 12 segundos después, una y otra vez. Con la tele, la diferencia entre niveles llegó a 18 dB sin que se moviera nada. En el Pixel, la misma tele no dio ningún patrón lento: solo unos pocos dB de variación entre lecturas seguidas.</p>
+<h2>Por qué: tres canales, cuatro segundos cada uno</h2>
+<p>Los aparatos Bluetooth LE no se anuncian en una frecuencia, sino en tres: los canales 37, 38 y 39, a 2402, 2426 y 2480 MHz. Cada anuncio suele enviarse en los tres, uno tras otro. La radio de un móvil escucha un canal cada vez.</p>
+<p>En interiores, la señal llega al móvil por muchos caminos a la vez, rebotando en paredes, muebles y personas. Que esos caminos se sumen o se anulen depende de la longitud de onda, así que el mismo aparato en el mismo sitio puede oírse fuerte en un canal y débil en otro. Es el desvanecimiento selectivo en frecuencia, y una diferencia de 10 o 20 dB entre canales es normal.</p>
+<p>El Galaxy dice cuánto tiempo escucha cada canal. Su registro de depuración de Bluetooth (<code>adb shell dumpsys bluetooth_manager</code>) muestra el escaneo de baja latencia como una ventana de 4096 ms cada 4096 ms: escucha sin parar, en bloques de unos 4 segundos. Si cada bloque es de un canal, los tres canales tardan 12,3 segundos, que es justo el ritmo de las grabaciones: tres niveles con la tele, y dos con el aire acondicionado, donde dos canales llegaban más o menos igual de fuertes.</p>
+<p>En el Pixel no pudimos leer esos parámetros, porque no los muestra. Sus lecturas se comportan como si cambiara de canal mucho más a menudo, de modo que los tres niveles se mezclan en uno o dos segundos y parecen una variación normal. Es una deducción a partir de los datos, no algo que pudiéramos confirmar.</p>
+<p>Un detalle más encaja: en el Galaxy llegan más lecturas en la fase fuerte que en la débil, como cabe esperar si el canal más débil también pierde más paquetes.</p>
+<h2>Qué rompe, y qué lo arregló</h2>
+<p>Si comparas los últimos segundos de RSSI con los segundos de antes, como hacía nuestra primera versión, un móvil como el Galaxy te dará un «más cerca» o un «más lejos» cada vez que cambia de canal. Al pasar la grabación del aire acondicionado por ese primer método salieron 17 cambios de palabra en 98 segundos con el móvil completamente quieto. Alargar las ventanas, de 2 hasta 6 segundos, no sirvió (de 18 a 20 cambios): con bloques de 4 segundos y un ciclo de 12, dos ventanas vecinas siguen cayendo en canales distintos.</p>
+<p>Lo que sí funcionó:</p>
+<ul><li><strong>Usar el máximo de las lecturas, no su valor central.</strong> El desvanecimiento y tu cuerpo solo restan señal, nunca la suman. Las lecturas más fuertes de los últimos 10 segundos (sin contar una suelta) cubren al menos un canal en su mejor momento, así que el nivel se mantiene plano mientras el móvil está quieto. La línea del gráfico de arriba es justo eso. Con la misma grabación, no dio ni un cambio falso.</li><li><strong>Comparar ese nivel consigo mismo unos segundos antes.</strong> Comparamos el nivel de ahora con el de 5 segundos antes. Sube en cuanto sube la señal, así que «más cerca» sigue llegando rápido. «Más lejos» llega unos 10 segundos tarde, porque el nivel solo baja cuando las lecturas fuertes dejan de volver. Es el precio de no reaccionar a un desvanecimiento.</li><li><strong>No decir nada hasta haber visto un ciclo entero.</strong> Una búsqueda que empieza en una fase débil toma la primera lectura fuerte por un paso hacia el aparato. Al pasar la grabación de la tele empezando en cada segundo posible, 31 de 57 arranques daban una palabra falsa en los primeros segundos. Esperando 15 segundos (10 para el nivel y 5 para la comparación), ninguno, en ninguno de los dos móviles.</li></ul>
+<p>En el Pixel el arreglo no cuesta nada: su máximo ya era plano, y al pasar sus dos grabaciones empezando en cada segundo, 121 arranques en total, tampoco salió ninguna palabra falsa.</p>
+<h2>Qué supone para el RSSI y la distancia</h2>
+<p>La forma habitual de convertir el RSSI en distancia supone que la señal cae un número fijo de dB cada vez que se duplica la distancia, unos 6 dB en espacio libre. Con esa regla, los 18 dB de diferencia de la tele con el Galaxy quieto significarían que la tele «se movía» entre una distancia y unas ocho veces esa distancia, varias veces por minuto.</p>
+<p>Así que una lectura de RSSI suelta en un móvil dice muy poco de la distancia, y lo poco que dice depende del móvil. Con lo que se puede contar es con la tendencia del máximo de la señal durante varios segundos, y por eso la pantalla de búsqueda dice «más cerca» o «más lejos», y nunca metros.</p>
+<h2>Límites de estas medidas</h2>
+<ul><li>Una grabación por aparato y por móvil, de unos 100 segundos, en una casa. Otras habitaciones, aparatos y móviles darán otra cosa.</li><li>La explicación de los canales encaja con los parámetros de escaneo del propio Galaxy y con el ritmo de 12 segundos, pero Android no le dice a una app en qué canal llegó cada paquete, así que no se puede comprobar paquete a paquete.</li><li>Los fabricantes pueden cambiar estos parámetros con una actualización. Otros modelos de Samsung y otras versiones de Android pueden comportarse distinto.</li></ul>
+<p>Si tienes un móvil que se comporta de otra forma, nos gustaría saberlo.</p>
+<p class="note">Observador BLE es gratis en <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=es&amp;referrer=utm_source%3Dguide_ble_signal_jumps_es">Google Play</a> (Android 13 o posterior; disponible en todo el mundo), con un Pro de pago único para sesiones largas y exportaciones.</p>
+</article>
+<aside class="more"><h2>Para seguir leyendo</h2><ul><li><a href="../../article/es/">Lo que oye un móvil: cinco horas de Bluetooth LE</a></li><li><a href="../../find-lost-earbuds/es/">Cómo encontrar unos auriculares Bluetooth perdidos con un móvil Android</a></li><li><a href="../../export-ble-to-excel/es/">Exportar un escaneo de Bluetooth LE a Excel o CSV</a></li><li><a href="../../scan-ble-beacons/es/">Cómo ver balizas iBeacon y Eddystone con un móvil Android</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>

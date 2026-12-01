@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara ekspor hasil scan Bluetooth LE (BLE) ke Excel atau CSV dari HP Android</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="Cara ekspor hasil scan Bluetooth LE ke Excel atau CSV dari HP Android: rekam sesi, pilih format, dan analisis sinyal sensor Anda di Excel atau Python.">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/id/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ja/">
+<link rel="alternate" hreflang="ko" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ko/">
+<link rel="alternate" hreflang="id" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/id/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cara ekspor hasil scan Bluetooth LE (BLE) ke Excel atau CSV dari HP Android">
+<meta property="og:description" content="Cara ekspor hasil scan Bluetooth LE ke Excel atau CSV dari HP Android: rekam sesi, pilih format, dan analisis sinyal sensor Anda di Excel atau Python.">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/export-ble-to-excel/id/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cara ekspor hasil scan Bluetooth LE (BLE) ke Excel atau CSV dari HP Android", "description": "Cara ekspor hasil scan Bluetooth LE ke Excel atau CSV dari HP Android: rekam sesi, pilih format, dan analisis sinyal sensor Anda di Excel atau Python.", "inLanguage": "id", "datePublished": "2026-11-22", "url": "https://zstars.github.io/ble-observer-site/export-ble-to-excel/id/", "about": {"@type": "SoftwareApplication", "name": "BLE Observer", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../../">BLE Observer</a> · <a href="../" hreflang="en">English</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../pt-br/" hreflang="pt-BR">Português</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../../privacy/">Kebijakan privasi</a></nav>
+<article>
+<h1>Cara ekspor hasil scan Bluetooth LE (BLE) ke Excel atau CSV dari HP Android</h1>
+<p>Kebanyakan aplikasi pemindai BLE hanya menampilkan daftar langsung, dan cuma itu. Cukup untuk melihat sekilas, tapi tidak cukup kalau Anda ingin menjawab pertanyaan seperti ini:</p>
+<ul><li>Seberapa sering ponsel saya mendengar sensor saya, dan kapan berhenti terdengar?</li><li>Bagaimana sinyalnya berubah selama satu jam?</li><li>Perangkat apa saja yang ada di setiap tempat saya singgah?</li></ul>
+<p>Untuk itu, Anda perlu iklan Bluetooth (advertisement) yang diterima ponsel Anda dalam sebuah file yang bisa dibuka di Excel, pandas, atau R. Begini cara mendapatkannya dari ponsel Android dengan BLE Observer.</p>
+<h2>1. Rekam sesi</h2>
+<p>Mulai sesi dan letakkan ponsel di tempat yang ingin Anda ukur. Versi gratis merekam hingga 30 menit; Pro bisa sampai 90 menit, 4 atau 8 jam, atau sampai Anda menghentikannya.</p>
+<p>Jika Anda berpindah tempat, tambahkan <strong>mark</strong> (penanda) di setiap tempat, misalnya "meja" atau "ruang rapat". Hasil ekspor menyimpan penanda ini, jadi Anda bisa memfilter data per tempat.</p>
+<h2>2. Pilih format</h2>
+<p>Dari ringkasan sesi, ketuk ikon bagikan (<strong>Export</strong>, yaitu ekspor):</p>
+<div class="tw"><table><thead><tr><th>Format</th><th>Yang Anda dapatkan</th><th>Paling cocok untuk</th></tr></thead><tbody><tr><td><strong>Excel (.xlsx)</strong></td><td>Satu lembar per tabel, dengan filter, tanggal asli, dan angka sebagai angka</td><td>Melihat dan memfilter secara manual</td></tr><tr><td><strong>CSV</strong></td><td>File zip berisi satu CSV per tabel, dengan <code>;</code> dan koma desimal atau <code>,</code> standar</td><td>Spreadsheet dalam bahasa apa pun, skrip</td></tr><tr><td><strong>JSON</strong></td><td>File zip dengan manifes berisi ukuran dan checksum sha256</td><td>Menganalisis ulang lewat kode, dengan byte mentah setiap iklan</td></tr></tbody></table></div>
+<figure><img src="export-screen.png" alt="Layar ekspor: pilih format, seluruh sesi atau satu tempat yang ditandai, lalu lihat pratinjau atau simpan." width="540" height="960" loading="lazy"><figcaption>Layar ekspor: pilih format, seluruh sesi atau satu tempat yang ditandai, lalu lihat pratinjau atau simpan.</figcaption></figure>
+<p>Ada dua opsi yang penting untuk analisis. Di <strong>Advertisements</strong> (iklan), aplikasi memilih "1 per second" (1 per detik); untuk mendapatkan setiap penerimaan, ubah menjadi <strong>All</strong> (semua). Lalu <strong>pseudonyms</strong> (pseudonim) aktif secara default: untuk mencari sensor Anda berdasarkan namanya, matikan opsi ini.</p>
+<p>Fitur <strong>preview</strong> (pratinjau) gratis; menyimpan file termasuk fitur Pro.</p>
+<h2>3. Isi file</h2>
+<p>Nama lembar dan kolom selalu dalam bahasa Inggris, apa pun bahasa ponsel Anda, supaya rumus dan skrip tidak rusak. Lembar <strong>Dictionary</strong> (kamus) menjelaskan setiap kolom.</p>
+<ul><li><strong>Devices</strong> (perangkat): satu baris per alamat, dengan:<ul><li>nama yang diiklankan dan produsen yang dideklarasikan;</li><li>waktu pertama dan terakhir terdengar;</li><li>jumlah iklan;</li><li>sinyal minimum, median, dan maksimum (<code>rssi_min</code>, <code>rssi_median</code>, <code>rssi_max</code>);</li><li>penanda tempat perangkat itu terdengar.</li></ul></li><li><strong>Advertisements</strong> (iklan): iklan yang diterima, sesuai pilihan Anda (satu per detik, hanya perubahan, atau semua), dengan:<ul><li>waktu lokal, UTC, dan milidetik sejak awal sesi;</li><li>sinyal dalam dBm;</li><li>byte asli dalam hex;</li><li>apakah isinya berubah sejak iklan sebelumnya dari alamat yang sama.</li></ul></li><li><strong>Groups</strong> (grup): alamat acak berganti mana saja yang menurut aplikasi berasal dari perangkat yang sama, dan alasannya.</li><li><strong>Beacons</strong> (beacon): iBeacon, AltBeacon, dan Eddystone, dengan identifiernya, serta baterai dan suhu jika beacon mengirim telemetri.</li><li><strong>GATT:</strong> apa yang dibaca aplikasi dari layanan sebuah perangkat, jika Anda memintanya terhubung.</li><li><strong>Marks</strong> (penanda) dan <strong>Events</strong> (kejadian): tempat yang Anda tandai, ditambah jeda dan putusnya perekaman yang dicatat aplikasi.</li></ul>
+<h2>4. Analisis pertama dengan Python</h2>
+<p>Dengan <strong>All</strong> iklan dan tanpa pseudonim:</p>
+<pre><code>import pandas as pd
+
+ads = pd.read_excel("btobserver_session.xlsx", sheet_name="Advertisements")
+dev = pd.read_excel("btobserver_session.xlsx", sheet_name="Devices")
+
+# Sensor saya: jeda antar-iklan yang diterima dan sinyal dari waktu ke waktu
+mine = dev.loc[dev["advertised_name"] == "MySensor", "id"].iloc[0]
+s = ads[ads["id"] == mine].sort_values("ms_from_start")
+gaps = s["ms_from_start"].diff() / 1000
+print(gaps.describe())  # median dalam detik, dan jeda terpanjang
+s.plot(x="date_time", y="rssi_dbm")</code></pre>
+<p><strong>Ini tidak mengukur seberapa sering sensor memancarkan sinyal.</strong> Android tidak mendengarkan terus-menerus dan melewatkan sebagian iklan, jadi jeda antar-iklan yang diterima biasanya lebih panjang daripada yang sebenarnya, dan sebuah jeda tidak membuktikan bahwa sensor berhenti bekerja.</p>
+<h2>Bertanya ke asisten AI tentang sesi Anda</h2>
+<p>Anda juga bisa memberikan file ini ke asisten AI dan bertanya dengan bahasa sehari-hari: "kapan sensor saya berhenti terdengar?", "perangkat mana yang ada di penanda meja tapi tidak ada di ruang rapat?", "apakah payload MySensor berubah selama sesi?". File Excel paling cocok, karena lembar <strong>Dictionary</strong> memberi tahu asisten arti setiap kolom. Minta asisten menunjukkan kode atau baris data di balik setiap jawaban, lalu periksa: peringatan yang sama tentang iklan yang terlewat tetap berlaku.</p>
+<p>Mengunggah file ke asisten online berarti membagikannya ke layanan tersebut. Biarkan <strong>pseudonyms</strong> tetap aktif kecuali Anda memerlukan nama aslinya, dan baca bagian berikutnya.</p>
+<h2>Membagikan file tanpa membocorkan alamat</h2>
+<p>Biarkan <strong>pseudonyms</strong> aktif saat mengekspor. Alamat, nama yang diiklankan, dan identifier beacon diganti menjadi <code>DIR-0001</code>, <code>NAME-001</code>, dan <code>BEACON-001</code>, sama di seluruh file, dan catatan Anda tidak disertakan. Label Anda dan nama penanda tetap disertakan, dan dengan byte mentahnya sebuah perangkat masih bisa dikenali. File ini tidak anonim: periksa dulu sebelum membagikannya.</p>
+<p class="note">BLE Observer gratis di <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=id&amp;referrer=utm_source%3Dguide_export_ble_to_excel_id">Google Play</a> (Android 13 atau lebih baru; tersedia di seluruh dunia), dengan Pro sekali bayar untuk sesi panjang dan ekspor.</p>
+</article>
+<aside class="more"><h2>Baca juga</h2><ul><li><a href="../../scan-ble-beacons/id/">Scan beacon iBeacon dan Eddystone: cek ID dan baterai</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>

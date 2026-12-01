@@ -9,6 +9,10 @@
 <link rel="canonical" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/">
 <link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/">
 <link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ja/">
+<link rel="alternate" hreflang="ko" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ko/">
+<link rel="alternate" hreflang="id" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/id/">
 <link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Export a Bluetooth LE scan to Excel or CSV from an Android phone">
@@ -38,6 +42,8 @@
   pre code { background: none; padding: 0; font-size: .85rem; }
   figure { margin: 1.5rem auto; max-width: 300px; }
   figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
   figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
   .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
   .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
@@ -45,7 +51,7 @@
 </head>
 <body>
 <main>
-<nav class="muted"><a href="../">BLE Observer</a> · <a href="es/" hreflang="es">Español</a> · <a href="../privacy/">Privacy policy</a></nav>
+<nav class="muted"><a href="../">BLE Observer</a> · <a href="es/" hreflang="es">Español</a> · <a href="pt-br/" hreflang="pt-BR">Português</a> · <a href="ja/" hreflang="ja">日本語</a> · <a href="ko/" hreflang="ko">한국어</a> · <a href="id/" hreflang="id">Bahasa Indonesia</a> · <a href="../privacy/">Privacy policy</a></nav>
 <article>
 <h1>Export a Bluetooth LE scan to Excel or CSV from an Android phone</h1>
 <p>Most BLE scanner apps show you a live list and that's it. That's fine for a quick look, but not when you want to answer questions like these:</p>
@@ -84,7 +90,7 @@ s.plot(x="date_time", y="rssi_dbm")</code></pre>
 <p>Leave <strong>pseudonyms</strong> on when exporting. Addresses, advertised names and beacon identifiers become <code>DIR-0001</code>, <code>NAME-001</code> and <code>BEACON-001</code>, the same across the whole file, and your notes are left out. Your labels and the names of your marks are included, and with the raw bytes a device can still be recognisable. It is not an anonymous file: check it before sharing.</p>
 <p class="note">BLE Observer is free on <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=en&amp;referrer=utm_source%3Dguide_export_ble_to_excel_en">Google Play</a> (Android 13 or later; available worldwide), with a one-time Pro for long sessions and exports.</p>
 </article>
-<aside class="more"><h2>More to read</h2><ul><li><a href="../article/">What a phone hears: five hours of Bluetooth LE</a></li><li><a href="../find-lost-earbuds/">How to find lost Bluetooth earbuds with an Android phone</a></li><li><a href="../scan-ble-beacons/">How to scan iBeacon and Eddystone beacons with an Android phone</a></li></ul></aside>
+<aside class="more"><h2>More to read</h2><ul><li><a href="../article/">What a phone hears: five hours of Bluetooth LE</a></li><li><a href="../find-lost-earbuds/">How to find lost Bluetooth earbuds with an Android phone</a></li><li><a href="../scan-ble-beacons/">How to scan iBeacon and Eddystone beacons with an Android phone</a></li><li><a href="../ble-signal-jumps/">Why your phone's Bluetooth signal jumps when nothing moves</a></li></ul></aside>
 </main>
 <script>
 // Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.

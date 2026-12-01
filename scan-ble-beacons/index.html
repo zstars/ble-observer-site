@@ -9,6 +9,10 @@
 <link rel="canonical" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/">
 <link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/">
 <link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ja/">
+<link rel="alternate" hreflang="ko" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ko/">
+<link rel="alternate" hreflang="id" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/id/">
 <link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to scan iBeacon and Eddystone beacons with an Android phone: IDs and battery">
@@ -38,6 +42,8 @@
   pre code { background: none; padding: 0; font-size: .85rem; }
   figure { margin: 1.5rem auto; max-width: 300px; }
   figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
   figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
   .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
   .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
@@ -45,7 +51,7 @@
 </head>
 <body>
 <main>
-<nav class="muted"><a href="../">BLE Observer</a> · <a href="es/" hreflang="es">Español</a> · <a href="../privacy/">Privacy policy</a></nav>
+<nav class="muted"><a href="../">BLE Observer</a> · <a href="es/" hreflang="es">Español</a> · <a href="pt-br/" hreflang="pt-BR">Português</a> · <a href="ja/" hreflang="ja">日本語</a> · <a href="ko/" hreflang="ko">한국어</a> · <a href="id/" hreflang="id">Bahasa Indonesia</a> · <a href="../privacy/">Privacy policy</a></nav>
 <article>
 <h1>How to scan iBeacon and Eddystone beacons with an Android phone: IDs and battery</h1>
 <p>You have installed beacons in a shop, a museum or an office, or you just received a test one, and you want to check that it is advertising, with which identifiers, and how much battery it has left. You don't need the manufacturer's app or a connection. Beacons broadcast their identifiers over Bluetooth LE, and your phone can hear them. Only some broadcast their battery: those that send Eddystone telemetry (TLM).</p>
@@ -65,7 +71,7 @@
 <ul><li><strong>It doesn't configure beacons.</strong> The app only listens: it never writes to a device. To change the UUID, interval or power, use the manufacturer's app.</li><li><strong>It doesn't open Eddystone URLs</strong> or contact any external service.</li><li><strong>It doesn't decrypt Eddystone-EID.</strong> That identifier is meant to be resolved only by its owner.</li><li><strong>Metres are a rough guide.</strong> The signal tells near, middle or far, not an exact position.</li></ul>
 <p class="note">BLE Observer is free on <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=en&amp;referrer=utm_source%3Dguide_scan_ble_beacons_en">Google Play</a> (Android 13 or later; available worldwide), with a one-time Pro for long sessions and exports.</p>
 </article>
-<aside class="more"><h2>More to read</h2><ul><li><a href="../article/">What a phone hears: five hours of Bluetooth LE</a></li><li><a href="../find-lost-earbuds/">How to find lost Bluetooth earbuds with an Android phone</a></li><li><a href="../export-ble-to-excel/">Export a Bluetooth LE scan to Excel or CSV</a></li></ul></aside>
+<aside class="more"><h2>More to read</h2><ul><li><a href="../article/">What a phone hears: five hours of Bluetooth LE</a></li><li><a href="../find-lost-earbuds/">How to find lost Bluetooth earbuds with an Android phone</a></li><li><a href="../export-ble-to-excel/">Export a Bluetooth LE scan to Excel or CSV</a></li><li><a href="../ble-signal-jumps/">Why your phone's Bluetooth signal jumps when nothing moves</a></li></ul></aside>
 </main>
 <script>
 // Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.

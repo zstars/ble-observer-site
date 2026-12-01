@@ -9,6 +9,10 @@
 <link rel="canonical" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/es/">
 <link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/">
 <link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ja/">
+<link rel="alternate" hreflang="ko" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ko/">
+<link rel="alternate" hreflang="id" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/id/">
 <link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Exportar un escaneo de Bluetooth LE a Excel o CSV desde un móvil Android">
@@ -38,6 +42,8 @@
   pre code { background: none; padding: 0; font-size: .85rem; }
   figure { margin: 1.5rem auto; max-width: 300px; }
   figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
   figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
   .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
   .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
@@ -45,7 +51,7 @@
 </head>
 <body>
 <main>
-<nav class="muted"><a href="../../#es">Observador BLE</a> · <a href="../" hreflang="en">English</a> · <a href="../../privacy/#es">Política de privacidad</a></nav>
+<nav class="muted"><a href="../../#es">Observador BLE</a> · <a href="../" hreflang="en">English</a> · <a href="../pt-br/" hreflang="pt-BR">Português</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a> · <a href="../../privacy/#es">Política de privacidad</a></nav>
 <article>
 <h1>Exportar un escaneo de Bluetooth LE a Excel o CSV desde un móvil Android</h1>
 <p>Casi todas las apps que escanean BLE muestran una lista en directo y ya está. Sirve para echar un vistazo, pero no para responder preguntas como estas:</p>
@@ -84,7 +90,7 @@ s.plot(x="date_time", y="rssi_dbm")</code></pre>
 <p>Deja activados los <strong>seudónimos</strong> al exportar. Las direcciones, los nombres anunciados y los identificadores de balizas pasan a ser <code>DIR-0001</code>, <code>NAME-001</code> y <code>BEACON-001</code>, los mismos en todo el archivo, y tus notas no salen. Tus etiquetas y los nombres de tus marcas sí, y con los bytes originales un aparato puede seguir siendo reconocible. No es un archivo anónimo: revísalo antes de compartirlo.</p>
 <p class="note">Observador BLE es gratis en <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=es&amp;referrer=utm_source%3Dguide_export_ble_to_excel_es">Google Play</a> (Android 13 o posterior; disponible en todo el mundo), con un Pro de pago único para sesiones largas y exportaciones.</p>
 </article>
-<aside class="more"><h2>Para seguir leyendo</h2><ul><li><a href="../../article/es/">Lo que oye un móvil: cinco horas de Bluetooth LE</a></li><li><a href="../../find-lost-earbuds/es/">Cómo encontrar unos auriculares Bluetooth perdidos con un móvil Android</a></li><li><a href="../../scan-ble-beacons/es/">Cómo ver balizas iBeacon y Eddystone con un móvil Android</a></li></ul></aside>
+<aside class="more"><h2>Para seguir leyendo</h2><ul><li><a href="../../article/es/">Lo que oye un móvil: cinco horas de Bluetooth LE</a></li><li><a href="../../find-lost-earbuds/es/">Cómo encontrar unos auriculares Bluetooth perdidos con un móvil Android</a></li><li><a href="../../scan-ble-beacons/es/">Cómo ver balizas iBeacon y Eddystone con un móvil Android</a></li><li><a href="../../ble-signal-jumps/es/">Por qué la señal Bluetooth del móvil salta aunque nada se mueva</a></li></ul></aside>
 </main>
 <script>
 // Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.

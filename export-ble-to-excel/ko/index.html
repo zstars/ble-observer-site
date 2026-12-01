@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안드로이드 폰에서 블루투스 LE(BLE) 스캔 결과를 Excel·CSV로 내보내는 법</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="안드로이드 폰에서 BLE 스캔 결과를 Excel·CSV로 내보내는 법. 세션 기록, 형식 선택, 시트 구성, Python 분석부터 가명 처리로 안전하게 공유하는 법까지 정리했습니다.">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ko/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ja/">
+<link rel="alternate" hreflang="ko" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ko/">
+<link rel="alternate" hreflang="id" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/id/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="안드로이드 폰에서 블루투스 LE(BLE) 스캔 결과를 Excel·CSV로 내보내는 법">
+<meta property="og:description" content="안드로이드 폰에서 BLE 스캔 결과를 Excel·CSV로 내보내는 법. 세션 기록, 형식 선택, 시트 구성, Python 분석부터 가명 처리로 안전하게 공유하는 법까지 정리했습니다.">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ko/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "안드로이드 폰에서 블루투스 LE(BLE) 스캔 결과를 Excel·CSV로 내보내는 법", "description": "안드로이드 폰에서 BLE 스캔 결과를 Excel·CSV로 내보내는 법. 세션 기록, 형식 선택, 시트 구성, Python 분석부터 가명 처리로 안전하게 공유하는 법까지 정리했습니다.", "inLanguage": "ko", "datePublished": "2026-11-22", "url": "https://zstars.github.io/ble-observer-site/export-ble-to-excel/ko/", "about": {"@type": "SoftwareApplication", "name": "BLE Observer", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../../">BLE Observer</a> · <a href="../" hreflang="en">English</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../pt-br/" hreflang="pt-BR">Português</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a> · <a href="../../privacy/">개인정보처리방침</a></nav>
+<article>
+<h1>안드로이드 폰에서 블루투스 LE(BLE) 스캔 결과를 Excel·CSV로 내보내는 법</h1>
+<p>대부분의 BLE 스캐너 앱은 실시간 목록을 보여 주는 것이 전부입니다. 잠깐 둘러보기에는 충분하지만, 다음과 같은 질문에 답하려면 부족합니다.</p>
+<ul><li>내 휴대폰은 센서 신호를 얼마나 자주 듣고, 언제부터 듣지 못할까요?</li><li>한 시간 동안 신호는 어떻게 변할까요?</li><li>들른 장소마다 주변에 어떤 기기가 있었을까요?</li></ul>
+<p>이런 질문에 답하려면 휴대폰이 받은 광고(advertisement)를 Excel, pandas, R에서 열 수 있는 파일로 가지고 있어야 합니다. BLE Observer로 안드로이드 폰에서 그런 파일을 얻는 방법은 다음과 같습니다.</p>
+<h2>1. 세션 기록하기</h2>
+<p>세션을 시작하고 측정하려는 곳에 휴대폰을 두세요. 무료 버전은 최대 30분까지 기록하고, Pro는 90분, 4시간, 8시간 또는 직접 멈출 때까지 기록합니다.</p>
+<p>여러 장소를 옮겨 다닌다면 장소마다 "책상"이나 "회의실"처럼 <strong>mark</strong>(표시)를 추가하세요. 내보낸 파일에도 표시가 그대로 남아 있어 장소별로 필터링할 수 있습니다.</p>
+<h2>2. 형식 선택하기</h2>
+<p>세션 요약 화면에서 공유 아이콘(<strong>Export</strong>, 내보내기)을 누르세요.</p>
+<div class="tw"><table><thead><tr><th>형식</th><th>얻을 수 있는 것</th><th>이럴 때 좋습니다</th></tr></thead><tbody><tr><td><strong>Excel (.xlsx)</strong></td><td>표마다 시트 하나, 필터 포함, 날짜는 실제 날짜로, 숫자는 숫자로</td><td>직접 보면서 필터링할 때</td></tr><tr><td><strong>CSV</strong></td><td>표마다 CSV 하나씩 담은 zip, 구분자는 <code>;</code>와 소수점 쉼표 또는 표준 <code>,</code></td><td>어떤 언어 설정의 스프레드시트든, 스크립트</td></tr><tr><td><strong>JSON</strong></td><td>크기와 sha256 체크섬이 담긴 매니페스트가 포함된 zip</td><td>각 광고의 원본 바이트까지 활용해 코드로 다시 분석할 때</td></tr></tbody></table></div>
+<figure><img src="export-screen.png" alt="내보내기 화면: 형식과 세션 전체 또는 표시한 장소 하나를 고른 뒤 미리 보거나 저장합니다." width="540" height="960" loading="lazy"><figcaption>내보내기 화면: 형식과 세션 전체 또는 표시한 장소 하나를 고른 뒤 미리 보거나 저장합니다.</figcaption></figure>
+<p>분석에 중요한 옵션이 두 가지 있습니다. <strong>Advertisements</strong>(광고) 항목에서 앱은 "1 per second"(초당 1개)를 선택해 둡니다. 수신한 광고를 모두 받으려면 <strong>All</strong>(전부)로 바꾸세요. 또한 <strong>pseudonyms</strong>(가명 처리)는 기본으로 켜져 있습니다. 센서를 이름으로 찾으려면 끄세요.</p>
+<p><strong>preview</strong>(미리 보기)는 무료이고, 파일 저장은 Pro 기능입니다.</p>
+<h2>3. 파일 안에 들어 있는 것</h2>
+<p>시트 이름과 열 이름은 휴대폰 언어와 관계없이 항상 영어이므로 수식과 스크립트가 깨지지 않습니다. <strong>Dictionary</strong>(사전) 시트에 모든 열에 대한 설명이 있습니다.</p>
+<ul><li><strong>Devices</strong>(기기): 주소마다 한 행이며, 다음 내용을 담고 있습니다.<ul><li>광고된 이름과 선언된 제조사</li><li>처음과 마지막으로 들린 시각</li><li>광고 수</li><li>신호의 최솟값, 중앙값, 최댓값(<code>rssi_min</code>, <code>rssi_median</code>, <code>rssi_max</code>)</li><li>들린 장소의 표시</li></ul></li><li><strong>Advertisements:</strong> 선택한 방식(초당 1개, 변경분만, 또는 전부)대로 받은 광고이며, 다음 내용을 담고 있습니다.<ul><li>현지 시각, UTC, 시작 후 경과한 밀리초</li><li>dBm 단위의 신호</li><li>16진수(hex)로 된 원본 바이트</li><li>같은 주소에서 받은 직전 광고 이후 내용이 바뀌었는지 여부</li></ul></li><li><strong>Groups</strong>(그룹): 앱이 같은 기기라고 판단한 순환 주소들과 그 이유.</li><li><strong>Beacons</strong>(비콘): iBeacon, AltBeacon, Eddystone과 그 식별자, 그리고 텔레메트리를 보내는 경우 배터리와 온도.</li><li><strong>GATT:</strong> 연결을 요청했을 때 앱이 기기의 서비스에서 읽은 내용.</li><li><strong>Marks</strong>(표시)와 <strong>Events</strong>(이벤트): 표시한 장소, 그리고 앱이 기록한 일시 정지와 끊김.</li></ul>
+<h2>4. Python으로 첫 분석하기</h2>
+<p>광고를 <strong>All</strong>로 받고 가명 처리를 끈 상태에서:</p>
+<pre><code>import pandas as pd
+
+ads = pd.read_excel("btobserver_session.xlsx", sheet_name="Advertisements")
+dev = pd.read_excel("btobserver_session.xlsx", sheet_name="Devices")
+
+# 내 센서: 받은 광고 사이의 시간과 시간에 따른 신호 변화
+mine = dev.loc[dev["advertised_name"] == "MySensor", "id"].iloc[0]
+s = ads[ads["id"] == mine].sort_values("ms_from_start")
+gaps = s["ms_from_start"].diff() / 1000
+print(gaps.describe())  # 초 단위 중앙값과 가장 긴 간격
+s.plot(x="date_time", y="rssi_dbm")</code></pre>
+<p><strong>이 방법으로 센서가 얼마나 자주 송신하는지 측정할 수는 없습니다.</strong> 안드로이드는 항상 듣고 있지 않아 광고를 놓치기 때문에, 받은 광고 사이의 시간은 보통 실제보다 길고, 간격이 생겼다고 해서 센서가 끊겼다는 증거가 되지는 않습니다.</p>
+<h2>AI 어시스턴트에게 세션에 대해 물어보기</h2>
+<p>파일을 AI 어시스턴트에게 건네고 평소 말투로 물어볼 수도 있습니다. "내 센서가 언제부터 안 들렸나요?", "책상 표시에는 있었지만 회의실에는 없었던 기기는 무엇인가요?", "세션 동안 MySensor의 페이로드가 바뀌었나요?" 같은 식입니다. Excel 파일이 가장 좋습니다. <strong>Dictionary</strong> 시트가 각 열의 의미를 어시스턴트에게 알려 주기 때문입니다. 답마다 근거가 된 코드나 행을 보여 달라고 하고 직접 확인하세요. 놓친 광고에 대한 위의 주의 사항이 여기에도 그대로 적용됩니다.</p>
+<p>파일을 온라인 어시스턴트에 올리는 것은 그 서비스와 파일을 공유하는 것입니다. 실제 이름이 꼭 필요하지 않다면 <strong>pseudonyms</strong>를 켜 두고, 다음 섹션을 참고하세요.</p>
+<h2>주소를 노출하지 않고 파일 공유하기</h2>
+<p>내보낼 때 <strong>pseudonyms</strong>를 켜 두세요. 주소, 광고된 이름, 비콘 식별자가 <code>DIR-0001</code>, <code>NAME-001</code>, <code>BEACON-001</code>로 바뀌고 파일 전체에서 같은 값으로 유지되며, 메모는 제외됩니다. 직접 붙인 라벨과 표시 이름은 포함되고, 원본 바이트로 기기를 여전히 알아볼 수도 있습니다. 익명 파일이 아니므로 공유하기 전에 꼭 확인하세요.</p>
+<p class="note">BLE Observer는 <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=ko&amp;referrer=utm_source%3Dguide_export_ble_to_excel_ko">Google Play</a>에서 무료로 받을 수 있으며(Android 13 이상, 전 세계 제공), 긴 세션과 내보내기를 위한 Pro는 한 번만 결제하면 됩니다.</p>
+</article>
+<aside class="more"><h2>함께 읽기</h2><ul><li><a href="../../scan-ble-beacons/ko/">iBeacon·Eddystone 비콘 스캔하기</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>

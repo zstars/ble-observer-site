@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como exportar um escaneamento Bluetooth LE para Excel ou CSV no celular Android</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="Grave os anúncios Bluetooth LE no celular Android e exporte para Excel, CSV ou JSON: com cada dispositivo, o sinal em dBm e os bytes brutos.">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/pt-br/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ja/">
+<link rel="alternate" hreflang="ko" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ko/">
+<link rel="alternate" hreflang="id" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/id/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como exportar um escaneamento Bluetooth LE para Excel ou CSV no celular Android">
+<meta property="og:description" content="Grave os anúncios Bluetooth LE no celular Android e exporte para Excel, CSV ou JSON: com cada dispositivo, o sinal em dBm e os bytes brutos.">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/export-ble-to-excel/pt-br/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Como exportar um escaneamento Bluetooth LE para Excel ou CSV no celular Android", "description": "Grave os anúncios Bluetooth LE no celular Android e exporte para Excel, CSV ou JSON: com cada dispositivo, o sinal em dBm e os bytes brutos.", "inLanguage": "pt-BR", "datePublished": "2026-11-22", "url": "https://zstars.github.io/ble-observer-site/export-ble-to-excel/pt-br/", "about": {"@type": "SoftwareApplication", "name": "BLE Observer", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../../">BLE Observer</a> · <a href="../" hreflang="en">English</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a> · <a href="../../privacy/">Política de privacidade</a></nav>
+<article>
+<h1>Como exportar um escaneamento Bluetooth LE para Excel ou CSV no celular Android</h1>
+<p>A maioria dos apps scanner BLE mostra uma lista ao vivo e só. Isso basta para uma olhada rápida, mas não para responder perguntas como estas:</p>
+<ul><li>Com que frequência meu celular ouve meu sensor, e quando ele para de ouvir?</li><li>Como o sinal muda ao longo de uma hora?</li><li>Quais dispositivos estavam por perto em cada lugar onde parei?</li></ul>
+<p>Para isso, você precisa dos anúncios que o celular recebeu em um arquivo que dê para abrir no Excel, no pandas ou no R. Veja como conseguir um no celular Android com o BLE Observer.</p>
+<h2>1. Grave uma sessão</h2>
+<p>Inicie uma sessão e deixe o celular onde você quer medir. A versão grátis grava até 30 minutos; com o Pro, 90 minutos, 4 ou 8 horas, ou até você parar.</p>
+<p>Se você for mudando de lugar, adicione uma <strong>marca</strong> ("Mark") em cada um, como "mesa" ou "sala de reunião". A exportação mantém as marcas, então depois dá para filtrar por lugar.</p>
+<h2>2. Escolha o formato</h2>
+<p>No resumo da sessão, toque no ícone de compartilhar (<strong>Export</strong>, exportar):</p>
+<div class="tw"><table><thead><tr><th>Formato</th><th>O que você recebe</th><th>Ideal para</th></tr></thead><tbody><tr><td><strong>Excel (.xlsx)</strong></td><td>Uma planilha por tabela, com filtros, datas de verdade e números como números</td><td>Olhar e filtrar à mão</td></tr><tr><td><strong>CSV</strong></td><td>Um zip com um CSV por tabela, com <code>;</code> e vírgula decimal ou com <code>,</code> padrão</td><td>Planilhas em qualquer idioma, scripts</td></tr><tr><td><strong>JSON</strong></td><td>Um zip com um manifesto de tamanhos e somas de verificação sha256</td><td>Reanalisar com código, com os bytes brutos de cada anúncio</td></tr></tbody></table></div>
+<figure><img src="export-screen.png" alt="A tela de exportação: escolha o formato, a sessão inteira ou um lugar marcado, e depois a prévia ou salvar." width="540" height="960" loading="lazy"><figcaption>A tela de exportação: escolha o formato, a sessão inteira ou um lugar marcado, e depois a prévia ou salvar.</figcaption></figure>
+<p>Duas opções importam para a análise. Em <strong>Advertisements</strong> (anúncios), o app escolhe "1 per second" (1 por segundo); para ter todas as recepções, mude para <strong>All</strong> (todos). E os <strong>pseudônimos</strong> vêm ativados por padrão: para procurar seu sensor pelo nome, desative-os.</p>
+<p>A <strong>Preview</strong> (prévia) é grátis; salvar o arquivo faz parte do Pro.</p>
+<h2>3. O que vem no arquivo</h2>
+<p>Os nomes das planilhas e das colunas estão sempre em inglês, seja qual for o idioma do celular, para que fórmulas e scripts não quebrem. A planilha <strong>Dictionary</strong> (dicionário) explica cada coluna.</p>
+<ul><li><strong>Devices</strong> (dispositivos): uma linha por endereço, com:<ul><li>nome anunciado e fabricante declarado;</li><li>primeira e última vez que foi ouvido;</li><li>número de anúncios;</li><li>sinal mínimo, mediano e máximo (<code>rssi_min</code>, <code>rssi_median</code>, <code>rssi_max</code>);</li><li>as marcas onde foi ouvido.</li></ul></li><li><strong>Advertisements</strong> (anúncios): os anúncios recebidos, conforme você escolher (um por segundo, só as mudanças ou todos), com:<ul><li>hora local, UTC e milissegundos desde o início;</li><li>sinal em dBm;</li><li>os bytes originais em hexadecimal;</li><li>se o conteúdo mudou em relação ao anterior desse endereço.</li></ul></li><li><strong>Groups</strong> (grupos): quais endereços rotativos o app acha que são o mesmo dispositivo, e por quê.</li><li><strong>Beacons:</strong> iBeacon, AltBeacon e Eddystone, com seus identificadores, bateria e temperatura se enviarem telemetria.</li><li><strong>GATT:</strong> o que o app leu dos serviços de um dispositivo, se você pediu para ele se conectar.</li><li><strong>Marks</strong> (marcas) e <strong>Events</strong> (eventos): os lugares que você marcou, mais as pausas e os cortes que o app registrou.</li></ul>
+<h2>4. Uma primeira análise em Python</h2>
+<p>Com <strong>All</strong> (todos) os anúncios e sem pseudônimos:</p>
+<pre><code>import pandas as pd
+
+ads = pd.read_excel("btobserver_session.xlsx", sheet_name="Advertisements")
+dev = pd.read_excel("btobserver_session.xlsx", sheet_name="Devices")
+
+# Meu sensor: tempo entre anúncios recebidos e sinal ao longo do tempo
+mine = dev.loc[dev["advertised_name"] == "MySensor", "id"].iloc[0]
+s = ads[ads["id"] == mine].sort_values("ms_from_start")
+gaps = s["ms_from_start"].diff() / 1000
+print(gaps.describe())  # mediana em segundos, e o maior intervalo
+s.plot(x="date_time", y="rssi_dbm")</code></pre>
+<p><strong>Isso não mede com que frequência o sensor transmite.</strong> O Android não escuta o tempo todo e perde anúncios, então o tempo entre os recebidos costuma ser maior que o real, e um intervalo sem anúncios não prova que o sensor caiu.</p>
+<h2>Perguntando a um assistente de IA sobre a sessão</h2>
+<p>Você também pode entregar o arquivo a um assistente de IA e perguntar com suas palavras: "quando meu sensor deixou de ser ouvido?", "quais dispositivos estavam na marca mesa e não na sala de reunião?", "o conteúdo anunciado pelo MySensor mudou durante a sessão?". O arquivo Excel funciona melhor, porque a planilha <strong>Dictionary</strong> diz ao assistente o que significa cada coluna. Peça que ele mostre o código ou as linhas por trás de cada resposta, e confira: o mesmo cuidado com os anúncios perdidos vale aqui.</p>
+<p>Enviar o arquivo a um assistente on-line é compartilhá-lo com esse serviço. Deixe os <strong>pseudônimos</strong> ativados, a não ser que você precise dos nomes reais, e veja a próxima seção.</p>
+<h2>Compartilhar um arquivo sem entregar endereços</h2>
+<p>Deixe os <strong>pseudônimos</strong> ativados ao exportar. Endereços, nomes anunciados e identificadores de beacons viram <code>DIR-0001</code>, <code>NAME-001</code> e <code>BEACON-001</code>, os mesmos em todo o arquivo, e suas anotações ficam de fora. Seus rótulos e os nomes das suas marcas são incluídos, e com os bytes brutos um dispositivo ainda pode ser reconhecível. Não é um arquivo anônimo: revise antes de compartilhar.</p>
+<p class="note">O BLE Observer é grátis no <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=pt-BR&amp;referrer=utm_source%3Dguide_export_ble_to_excel_pt_br">Google Play</a> (Android 13 ou superior; disponível no mundo todo), com um Pro de pagamento único para sessões longas e exportações.</p>
+</article>
+<aside class="more"><h2>Leia também</h2><ul><li><a href="../../scan-ble-beacons/pt-br/">Escanear beacons iBeacon e Eddystone no Android</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>

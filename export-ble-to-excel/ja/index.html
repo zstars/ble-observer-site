@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AndroidスマホでBluetooth LE（BLE）のスキャン結果をExcel・CSVに書き出す方法</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="AndroidスマホでBLEのスキャン結果をExcel・CSV・JSONに書き出す方法。受信間隔や電波強度の変化をExcelやPythonで分析する手順と、アドレスを仮名化して共有する方法も解説します。">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ja/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ja/">
+<link rel="alternate" hreflang="ko" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ko/">
+<link rel="alternate" hreflang="id" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/id/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/export-ble-to-excel/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AndroidスマホでBluetooth LE（BLE）のスキャン結果をExcel・CSVに書き出す方法">
+<meta property="og:description" content="AndroidスマホでBLEのスキャン結果をExcel・CSV・JSONに書き出す方法。受信間隔や電波強度の変化をExcelやPythonで分析する手順と、アドレスを仮名化して共有する方法も解説します。">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/export-ble-to-excel/ja/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AndroidスマホでBluetooth LE（BLE）のスキャン結果をExcel・CSVに書き出す方法", "description": "AndroidスマホでBLEのスキャン結果をExcel・CSV・JSONに書き出す方法。受信間隔や電波強度の変化をExcelやPythonで分析する手順と、アドレスを仮名化して共有する方法も解説します。", "inLanguage": "ja", "datePublished": "2026-11-22", "url": "https://zstars.github.io/ble-observer-site/export-ble-to-excel/ja/", "about": {"@type": "SoftwareApplication", "name": "BLE Observer", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../../">BLE Observer</a> · <a href="../" hreflang="en">English</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../pt-br/" hreflang="pt-BR">Português</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a> · <a href="../../privacy/">プライバシーポリシー</a></nav>
+<article>
+<h1>AndroidスマホでBluetooth LE（BLE）のスキャン結果をExcel・CSVに書き出す方法</h1>
+<p>多くのBLEスキャナーアプリは、ライブのリストを表示するだけです。ざっと確認するにはそれで十分ですが、次のような疑問に答えたいときには足りません。</p>
+<ul><li>スマホはセンサーの電波をどのくらいの頻度で受信していて、いつ途切れるのか？</li><li>1時間のあいだに信号はどう変化するのか？</li><li>立ち寄った場所ごとに、周りにどんなデバイスがあったのか？</li></ul>
+<p>そのためには、スマホが受信したアドバタイズを、Excel、pandas、Rで開けるファイルとして手元に置く必要があります。ここでは、BLE Observerを使ってAndroidスマホからそのファイルを取り出す方法を説明します。</p>
+<h2>1. セッションを記録する</h2>
+<p>セッションを開始し、測定したい場所にスマホを置いておきます。無料版は最大30分まで記録できます。Proなら90分、4時間、8時間、または停止するまで記録できます。</p>
+<p>複数の場所を移動する場合は、それぞれの場所で「デスク」や「会議室」のような<strong>mark</strong>（マーク）を付けます。エクスポートにもマークが残るので、場所ごとに絞り込めます。</p>
+<h2>2. 形式を選ぶ</h2>
+<p>セッションのサマリー画面で、共有アイコン（<strong>Export</strong>：エクスポート）をタップします。</p>
+<div class="tw"><table><thead><tr><th>形式</th><th>得られるもの</th><th>向いている用途</th></tr></thead><tbody><tr><td><strong>Excel (.xlsx)</strong></td><td>テーブルごとに1シート。フィルター付きで、日付は日付として、数値は数値として入っています</td><td>目で見ながら手作業で絞り込む</td></tr><tr><td><strong>CSV</strong></td><td>テーブルごとに1つのCSVをまとめたzip。区切りは <code>;</code> と小数点のカンマ、または標準の <code>,</code></td><td>どの言語設定の表計算ソフトでも、スクリプトでも</td></tr><tr><td><strong>JSON</strong></td><td>サイズとsha256チェックサムのマニフェスト付きのzip</td><td>各アドバタイズの生バイトを使った、コードでの再分析</td></tr></tbody></table></div>
+<figure><img src="export-screen.png" alt="エクスポート画面：形式を選び、セッション全体かマークした1か所を選んで、プレビューまたは保存。" width="540" height="960" loading="lazy"><figcaption>エクスポート画面：形式を選び、セッション全体かマークした1か所を選んで、プレビューまたは保存。</figcaption></figure>
+<p>分析で重要なオプションが2つあります。<strong>Advertisements</strong>（アドバタイズ）では、アプリは「1 per second」（1秒に1件）を選んでいます。すべての受信を取得するには<strong>All</strong>（すべて）に変更してください。また、<strong>pseudonyms</strong>（仮名化）は初期設定でオンです。センサーを名前で探すにはオフにしてください。</p>
+<p><strong>preview</strong>（プレビュー）は無料です。ファイルの保存はProの機能です。</p>
+<h2>3. ファイルの中身</h2>
+<p>シート名と列名は、スマホの言語にかかわらず常に英語なので、数式やスクリプトが壊れません。<strong>Dictionary</strong>（辞書）シートで各列を説明しています。</p>
+<ul><li><strong>Devices</strong>（デバイス）：アドレスごとに1行。内容：<ul><li>アドバタイズされた名前と、申告されたメーカー</li><li>最初と最後に受信した時刻</li><li>アドバタイズの数</li><li>信号の最小値・中央値・最大値（<code>rssi_min</code>、<code>rssi_median</code>、<code>rssi_max</code>）</li><li>そのデバイスを受信したマーク</li></ul></li><li><strong>Advertisements</strong>（アドバタイズ）：受信したアドバタイズ（選択に応じて、1秒に1件、変化のみ、またはすべて）。内容：<ul><li>現地時刻、UTC、開始からのミリ秒</li><li>信号（dBm）</li><li>元のバイト（16進数）</li><li>同じアドレスからの前回のアドバタイズから内容が変わったかどうか</li></ul></li><li><strong>Groups</strong>（グループ）：入れ替わるアドレスのうち、アプリが同じデバイスだと判断したものと、その理由。</li><li><strong>Beacons</strong>（ビーコン）：iBeacon、AltBeacon、Eddystone。識別子と、テレメトリーを送信していれば電池残量と温度。</li><li><strong>GATT</strong>：接続を指示した場合に、アプリがデバイスのサービスから読み取った内容。</li><li><strong>Marks</strong>（マーク）と<strong>Events</strong>（イベント）：マークした場所と、アプリが記録した一時停止や中断。</li></ul>
+<h2>4. Pythonで最初の分析</h2>
+<p>アドバタイズを<strong>All</strong>にし、pseudonymsをオフにしてエクスポートした場合：</p>
+<pre><code>import pandas as pd
+
+ads = pd.read_excel("btobserver_session.xlsx", sheet_name="Advertisements")
+dev = pd.read_excel("btobserver_session.xlsx", sheet_name="Devices")
+
+# 自分のセンサー：受信したアドバタイズの間隔と、信号の時間変化
+mine = dev.loc[dev["advertised_name"] == "MySensor", "id"].iloc[0]
+s = ads[ads["id"] == mine].sort_values("ms_from_start")
+gaps = s["ms_from_start"].diff() / 1000
+print(gaps.describe())  # 中央値（秒）と、最も長い間隔
+s.plot(x="date_time", y="rssi_dbm")</code></pre>
+<p><strong>これはセンサーの送信頻度を測るものではありません</strong>。Androidは常に受信しているわけではなく、アドバタイズを取りこぼすため、受信した間隔は通常、実際の間隔より長くなります。また、途切れがあっても、センサーが停止したことの証明にはなりません。</p>
+<h2>AIアシスタントにセッションについて質問する</h2>
+<p>ファイルをAIアシスタントに渡して、普段の言葉で質問することもできます。たとえば「センサーの電波が受信されなくなったのはいつ？」「デスクのマークにはあって、会議室にはなかったデバイスは？」「セッション中にMySensorのペイロードは変わった？」などです。各列の意味をアシスタントに伝える<strong>Dictionary</strong>シートがあるので、Excelファイルがいちばん適しています。それぞれの答えの根拠となるコードや行を示すよう頼み、確認してください。アドバタイズの取りこぼしについての注意は、ここでも同じです。</p>
+<p>オンラインのアシスタントにファイルをアップロードすることは、そのサービスとファイルを共有することです。本当の名前が必要でない限り<strong>pseudonyms</strong>はオンのままにし、次のセクションも参照してください。</p>
+<h2>アドレスを明かさずにファイルを共有する</h2>
+<p>エクスポート時は<strong>pseudonyms</strong>をオンのままにします。アドレス、アドバタイズされた名前、ビーコンの識別子は、それぞれ <code>DIR-0001</code>、<code>NAME-001</code>、<code>BEACON-001</code> に置き換えられ、ファイル全体で同じ対応が保たれます。メモは含まれません。自分で付けたラベルとマークの名前は含まれ、生のバイトからデバイスを識別できる場合もあります。匿名のファイルではありません。共有する前に確認してください。</p>
+<p class="note">BLE Observerは<a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=ja&amp;referrer=utm_source%3Dguide_export_ble_to_excel_ja">Google Play</a>で無料で入手できます（Android 13以降、全世界で提供）。長時間のセッションとエクスポート向けに、買い切りのProがあります。</p>
+</article>
+<aside class="more"><h2>関連記事</h2><ul><li><a href="../../scan-ble-beacons/ja/">iBeacon・Eddystoneをスキャンする</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>

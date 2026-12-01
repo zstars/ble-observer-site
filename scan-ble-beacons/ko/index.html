@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안드로이드 폰으로 iBeacon·Eddystone 비콘 스캔하는 법: ID와 배터리 확인</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="안드로이드 폰으로 iBeacon·Eddystone 비콘을 스캔하는 법. 제조사 앱이나 연결 없이 UUID, major·minor, 배터리와 온도(TLM)를 확인하고 건물 전체 비콘을 점검하세요.">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ko/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ja/">
+<link rel="alternate" hreflang="ko" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ko/">
+<link rel="alternate" hreflang="id" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/id/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="안드로이드 폰으로 iBeacon·Eddystone 비콘 스캔하는 법: ID와 배터리 확인">
+<meta property="og:description" content="안드로이드 폰으로 iBeacon·Eddystone 비콘을 스캔하는 법. 제조사 앱이나 연결 없이 UUID, major·minor, 배터리와 온도(TLM)를 확인하고 건물 전체 비콘을 점검하세요.">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ko/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "안드로이드 폰으로 iBeacon·Eddystone 비콘 스캔하는 법: ID와 배터리 확인", "description": "안드로이드 폰으로 iBeacon·Eddystone 비콘을 스캔하는 법. 제조사 앱이나 연결 없이 UUID, major·minor, 배터리와 온도(TLM)를 확인하고 건물 전체 비콘을 점검하세요.", "inLanguage": "ko", "datePublished": "2026-11-22", "url": "https://zstars.github.io/ble-observer-site/scan-ble-beacons/ko/", "about": {"@type": "SoftwareApplication", "name": "BLE Observer", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../../">BLE Observer</a> · <a href="../" hreflang="en">English</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../pt-br/" hreflang="pt-BR">Português</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a> · <a href="../../privacy/">개인정보처리방침</a></nav>
+<article>
+<h1>안드로이드 폰으로 iBeacon·Eddystone 비콘 스캔하는 법: ID와 배터리 확인</h1>
+<p>매장, 박물관, 사무실에 비콘을 설치했거나 테스트용 비콘을 막 받았다면, 제대로 광고하고 있는지, 어떤 식별자를 보내는지, 배터리가 얼마나 남았는지 확인하고 싶을 것입니다. 제조사 앱도, 연결도 필요 없습니다. 비콘은 블루투스 LE로 식별자를 브로드캐스트하고, 휴대폰은 그 신호를 들을 수 있습니다. 배터리 정보를 보내는 비콘은 일부뿐이며, Eddystone 텔레메트리(TLM)를 보내는 비콘이 여기에 해당합니다.</p>
+<h2>흔히 볼 수 있는 세 가지 형식</h2>
+<div class="tw"><table><thead><tr><th>형식</th><th>정의한 곳</th><th>브로드캐스트하는 내용</th></tr></thead><tbody><tr><td><strong>iBeacon</strong></td><td>Apple</td><td>UUID, <strong>major</strong>와 <strong>minor</strong> 번호, 1 m 거리에서의 예상 출력</td></tr><tr><td><strong>Eddystone</strong></td><td>Google</td><td>여러 프레임 유형: <strong>UID</strong>(네임스페이스와 인스턴스), <strong>URL</strong>, <strong>TLM</strong>(텔레메트리), <strong>EID</strong>(암호화되어 계속 바뀌는 식별자)</td></tr><tr><td><strong>AltBeacon</strong></td><td>공개 사양</td><td>iBeacon과 비슷하게 식별자와 기준 출력</td></tr></tbody></table></div>
+<p>많은 비콘이 두 가지 이상의 형식을 보냅니다. 예를 들어 iBeacon과 Eddystone-TLM을 번갈아 보내는 식입니다.</p>
+<h2>BLE Observer로 단계별로 확인하기</h2>
+<ol><li>비콘 근처에서 <strong>세션을 시작하세요.</strong> 무료 버전은 최대 30분까지 사용할 수 있습니다.</li><li><strong>List(목록) 보기에서</strong> 이름이 있는 기기와 따로 표시되는 <strong>Beacons</strong>(비콘) 섹션으로 스크롤하세요.</li><li><strong>비콘 하나를 누르면</strong> 광고에서 해석한 내용을 볼 수 있습니다.<ul><li><strong>iBeacon:</strong> UUID, major, minor, 1 m 거리에서의 출력. 앱이 알고 있는 Apple 샘플 UUID(74278BDA-…)라면 List에 그렇게 표시됩니다. 일반 비콘에서 흔히 쓰이는 UUID입니다.</li><li><strong>Eddystone-UID:</strong> 네임스페이스와 인스턴스.</li><li><strong>Eddystone-URL:</strong> 비콘이 브로드캐스트하는 주소. 앱은 주소를 보여 주기만 하고 절대 열지 않습니다.</li><li><strong>Eddystone-TLM:</strong> 밀리볼트 단위의 배터리, 온도, 지금까지 보낸 광고 수, 켜져 있던 시간.</li></ul></li><li><strong>간격은 주의해서 읽으세요.</strong> <strong>typical interval</strong>(일반적인 간격)은 휴대폰이 들은 광고 사이의 평균 시간입니다. 안드로이드는 항상 듣고 있지 않아 일부 광고를 놓치므로, 이 값은 보통 비콘에 설정된 간격보다 깁니다. 설정된 간격을 측정한 값이 아닙니다.</li><li><strong>실시간 지도(Map)를 보며 걸으면</strong> 여러 비콘을 구별할 수 있습니다. 바로 앞에 있는 비콘이 보통 가장 강하게 잡힙니다.</li></ol>
+<figure><img src="beacons.png" alt="List 보기에 표시된 비콘(시뮬레이션한 비콘)." width="540" height="960" loading="lazy"><figcaption>List 보기에 표시된 비콘(시뮬레이션한 비콘).</figcaption></figure>
+<figure><img src="detail.png" alt="시뮬레이션한 Eddystone 비콘의 상세 정보: 식별자, 배터리, 온도, 켜져 있던 시간." width="540" height="960" loading="lazy"><figcaption>시뮬레이션한 Eddystone 비콘의 상세 정보: 식별자, 배터리, 온도, 켜져 있던 시간.</figcaption></figure>
+<h2>건물 안의 모든 비콘 점검하기</h2>
+<p>설치 규모가 크다면 건물을 돌아다니며 세션을 기록하고 방마다 <strong>mark</strong>(표시)를 추가하세요. 그런 다음 Pro로 Excel이나 CSV로 내보내고 <strong>pseudonyms(가명 처리)를 끄세요.</strong> 가명 처리는 기본으로 켜져 있으며 식별자를 <code>BEACON-001</code> 같은 코드로 바꿉니다. <strong>Beacons</strong> 시트에는 비콘마다 한 행씩 다음 내용이 들어 있습니다.</p>
+<ul><li>형식과 식별자(UUID, major와 minor, 또는 네임스페이스와 인스턴스)</li><li>텔레메트리를 보내는 경우 배터리, 온도, 광고 수, 켜져 있던 시간</li><li>선언된 출력과 수신 신호의 중앙값</li></ul>
+<p><strong>Devices</strong>(기기) 시트에는 각 주소가 어느 표시에서 들렸는지 나오며, 내보낼 때 표시 하나만 골라 내보낼 수도 있습니다.</p>
+<p>가지고 있는 비콘 목록과 비교하면 어떤 비콘이 들리지 않았는지, 어떤 비콘의 배터리가 부족한지, 어떤 비콘이 아직 공장 출하 UUID를 쓰고 있는지 알 수 있습니다. 들리지 않았다고 해서 꺼져 있다는 증거는 아닙니다.</p>
+<h2>할 수 없는 것</h2>
+<ul><li><strong>비콘을 설정하지 않습니다.</strong> 앱은 듣기만 하며 기기에 아무것도 쓰지 않습니다. UUID, 간격, 출력을 바꾸려면 제조사 앱을 사용하세요.</li><li><strong>Eddystone URL을 열지 않으며</strong> 외부 서비스에 접속하지도 않습니다.</li><li><strong>Eddystone-EID를 해독하지 않습니다.</strong> 이 식별자는 소유자만 해석할 수 있도록 만들어졌습니다.</li><li><strong>미터 단위 거리는 대략적인 안내일 뿐입니다.</strong> 신호로는 가까움, 중간, 멂 정도만 알 수 있고 정확한 위치는 알 수 없습니다.</li></ul>
+<p class="note">BLE Observer는 <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=ko&amp;referrer=utm_source%3Dguide_scan_ble_beacons_ko">Google Play</a>에서 무료로 받을 수 있으며(Android 13 이상, 전 세계 제공), 긴 세션과 내보내기를 위한 Pro는 한 번만 결제하면 됩니다.</p>
+</article>
+<aside class="more"><h2>함께 읽기</h2><ul><li><a href="../../export-ble-to-excel/ko/">BLE 스캔 결과 Excel·CSV로 내보내기</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>

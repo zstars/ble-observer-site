@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara scan beacon iBeacon dan Eddystone dengan HP Android: cek ID dan baterai</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="Cara scan beacon iBeacon dan Eddystone dengan HP Android: lihat UUID, major, minor, dan sisa baterai tanpa aplikasi produsen, lalu audit beacon di gedung.">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/id/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ja/">
+<link rel="alternate" hreflang="ko" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/ko/">
+<link rel="alternate" hreflang="id" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/id/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/scan-ble-beacons/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cara scan beacon iBeacon dan Eddystone dengan HP Android: cek ID dan baterai">
+<meta property="og:description" content="Cara scan beacon iBeacon dan Eddystone dengan HP Android: lihat UUID, major, minor, dan sisa baterai tanpa aplikasi produsen, lalu audit beacon di gedung.">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/scan-ble-beacons/id/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cara scan beacon iBeacon dan Eddystone dengan HP Android: cek ID dan baterai", "description": "Cara scan beacon iBeacon dan Eddystone dengan HP Android: lihat UUID, major, minor, dan sisa baterai tanpa aplikasi produsen, lalu audit beacon di gedung.", "inLanguage": "id", "datePublished": "2026-11-22", "url": "https://zstars.github.io/ble-observer-site/scan-ble-beacons/id/", "about": {"@type": "SoftwareApplication", "name": "BLE Observer", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../../">BLE Observer</a> · <a href="../" hreflang="en">English</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../pt-br/" hreflang="pt-BR">Português</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../../privacy/">Kebijakan privasi</a></nav>
+<article>
+<h1>Cara scan beacon iBeacon dan Eddystone dengan HP Android: cek ID dan baterai</h1>
+<p>Anda sudah memasang beacon di toko, museum, atau kantor, atau baru saja menerima satu untuk diuji, dan ingin memastikan beacon itu memancarkan sinyal, dengan identifier apa, dan berapa sisa baterainya. Anda tidak perlu aplikasi dari produsennya, juga tidak perlu terhubung. Beacon menyiarkan identifiernya lewat Bluetooth LE, dan ponsel Anda bisa mendengarnya. Hanya sebagian yang menyiarkan level baterainya: yaitu yang mengirim telemetri Eddystone (TLM).</p>
+<h2>Tiga format yang akan Anda temui</h2>
+<div class="tw"><table><thead><tr><th>Format</th><th>Dibuat oleh</th><th>Yang disiarkan</th></tr></thead><tbody><tr><td><strong>iBeacon</strong></td><td>Apple</td><td>Sebuah UUID, nomor <strong>major</strong> dan <strong>minor</strong>, serta daya yang diharapkan pada jarak 1 m</td></tr><tr><td><strong>Eddystone</strong></td><td>Google</td><td>Beberapa jenis frame: <strong>UID</strong> (namespace dan instance), <strong>URL</strong>, <strong>TLM</strong> (telemetri), dan <strong>EID</strong> (identifier terenkripsi yang terus berubah)</td></tr><tr><td><strong>AltBeacon</strong></td><td>Spesifikasi terbuka</td><td>Sebuah identifier dan daya referensi, mirip iBeacon</td></tr></tbody></table></div>
+<p>Banyak beacon mengirim lebih dari satu format, misalnya iBeacon dan Eddystone-TLM secara bergantian.</p>
+<h2>Langkah demi langkah dengan BLE Observer</h2>
+<ol><li><strong>Mulai sesi</strong> di dekat beacon. Versi gratis berlangsung hingga 30 menit.</li><li><strong>Di tampilan List</strong> (daftar), gulir ke bagian <strong>Beacons</strong> (beacon), yang terpisah dari perangkat bernama.</li><li><strong>Ketuk salah satunya</strong> untuk melihat isinya, yang diuraikan dari iklannya:<ul><li><strong>iBeacon:</strong> UUID, major, minor, dan daya pada 1 m. Jika itu UUID contoh dari Apple yang dikenali aplikasi (74278BDA-…), List akan memberitahukannya: UUID ini umum dipakai di beacon generik.</li><li><strong>Eddystone-UID:</strong> namespace dan instance.</li><li><strong>Eddystone-URL:</strong> alamat yang disiarkannya. Aplikasi menampilkannya tapi tidak pernah membukanya.</li><li><strong>Eddystone-TLM:</strong> baterai dalam milivolt, suhu, berapa banyak iklan yang sudah dikirim, dan sudah berapa lama menyala.</li></ul></li><li><strong>Baca intervalnya dengan hati-hati.</strong> Nilai <strong>typical interval</strong> (interval tipikal) adalah rata-rata waktu antar-iklan yang didengar ponsel. Android tidak mendengarkan terus-menerus dan melewatkan sebagian iklan, jadi nilainya biasanya lebih panjang daripada interval yang dikonfigurasi: ini bukan pengukuran interval tersebut.</li><li><strong>Berjalanlah sambil melihat peta langsung</strong> untuk membedakan beberapa beacon: yang ada di depan Anda biasanya yang sinyalnya paling kuat.</li></ol>
+<figure><img src="beacons.png" alt="Beacon di tampilan List, dengan beacon simulasi." width="540" height="960" loading="lazy"><figcaption>Beacon di tampilan List, dengan beacon simulasi.</figcaption></figure>
+<figure><img src="detail.png" alt="Detail beacon Eddystone simulasi: identifier, baterai, suhu, dan lama menyala." width="540" height="960" loading="lazy"><figcaption>Detail beacon Eddystone simulasi: identifier, baterai, suhu, dan lama menyala.</figcaption></figure>
+<h2>Mengaudit semua beacon di sebuah gedung</h2>
+<p>Untuk instalasi besar, rekam sesi sambil Anda berkeliling gedung dan tambahkan <strong>mark</strong> (penanda) di setiap ruangan. Lalu, dengan Pro, ekspor ke Excel atau CSV dan <strong>matikan pseudonyms</strong> (pseudonim): opsi ini aktif secara default dan mengganti identifier dengan kode seperti <code>BEACON-001</code>. Lembar <strong>Beacons</strong> berisi satu baris per beacon dengan:</p>
+<ul><li>format dan identifiernya (UUID, major dan minor, atau namespace dan instance);</li><li>baterai, suhu, jumlah iklan, dan lama menyala, jika beacon mengirim telemetri;</li><li>daya yang dideklarasikan dan median sinyal yang diterima.</li></ul>
+<p>Lembar <strong>Devices</strong> (perangkat) menunjukkan di penanda mana setiap alamat terdengar, dan saat mengekspor Anda juga bisa memilih satu penanda saja.</p>
+<p>Bandingkan dengan daftar Anda sendiri untuk melihat beacon mana yang tidak terdengar, mana yang baterainya lemah, dan mana yang masih memakai UUID bawaan pabrik. Tidak terdengar bukan bukti bahwa beacon itu mati.</p>
+<h2>Yang tidak dilakukan aplikasi ini</h2>
+<ul><li><strong>Tidak mengonfigurasi beacon.</strong> Aplikasi hanya mendengarkan: tidak pernah menulis ke perangkat. Untuk mengubah UUID, interval, atau daya, gunakan aplikasi dari produsennya.</li><li><strong>Tidak membuka URL Eddystone</strong> dan tidak menghubungi layanan eksternal apa pun.</li><li><strong>Tidak mendekripsi Eddystone-EID.</strong> Identifier itu memang dirancang agar hanya bisa diurai oleh pemiliknya.</li><li><strong>Meter hanya perkiraan kasar.</strong> Sinyal menunjukkan dekat, sedang, atau jauh, bukan posisi yang tepat.</li></ul>
+<p class="note">BLE Observer gratis di <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=id&amp;referrer=utm_source%3Dguide_scan_ble_beacons_id">Google Play</a> (Android 13 atau lebih baru; tersedia di seluruh dunia), dengan Pro sekali bayar untuk sesi panjang dan ekspor.</p>
+</article>
+<aside class="more"><h2>Baca juga</h2><ul><li><a href="../../export-ble-to-excel/id/">Ekspor scan Bluetooth LE ke Excel atau CSV</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>
