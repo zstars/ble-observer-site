@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por qué Android deja de entregar resultados de escaneo BLE: el corte de 5 minutos, el cupo en segundo plano y la pantalla apagada, medidos</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="¿El escaneo BLE de Android deja de dar resultados? El corte de 5 minutos, el cupo en segundo plano y los filtros con la pantalla apagada, medidos.">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/android-ble-scan-stops/es/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/android-ble-scan-stops/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/android-ble-scan-stops/es/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/android-ble-scan-stops/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Por qué Android deja de entregar resultados de escaneo BLE: el corte de 5 minutos, el cupo en segundo plano y la pantalla apagada, medidos">
+<meta property="og:description" content="¿El escaneo BLE de Android deja de dar resultados? El corte de 5 minutos, el cupo en segundo plano y los filtros con la pantalla apagada, medidos.">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/android-ble-scan-stops/es/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-es.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Por qué Android deja de entregar resultados de escaneo BLE: el corte de 5 minutos, el cupo en segundo plano y la pantalla apagada, medidos", "description": "¿El escaneo BLE de Android deja de dar resultados? El corte de 5 minutos, el cupo en segundo plano y los filtros con la pantalla apagada, medidos.", "inLanguage": "es", "datePublished": "2026-12-01", "url": "https://zstars.github.io/ble-observer-site/android-ble-scan-stops/es/", "about": {"@type": "SoftwareApplication", "name": "Observador BLE", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  p code, li code, td code { overflow-wrap: anywhere; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../../#es">Observador BLE</a> · <a href="../" hreflang="en">English</a> · <a href="../../privacy/#es">Política de privacidad</a></nav>
+<article>
+<h1>Por qué Android deja de entregar resultados de escaneo BLE: el corte de 5 minutos, el cupo en segundo plano y la pantalla apagada, medidos</h1>
+<p>Tu escaneo de Bluetooth LE funciona en la mesa y luego deja de dar resultados: a los pocos minutos, cuando la app pasa a segundo plano o cuando se apaga la pantalla. No hay error ni aviso. El escaneo sigue «en marcha»; simplemente no vuelve a oír nada.</p>
+<p>Nos topamos con todos estos casos haciendo Observador BLE, una app Android que graba anuncios de Bluetooth LE durante horas, y los medimos en lugar de adivinar. Este artículo recoge los síntomas, las causas, las cifras y lo que los resolvió. Las medidas son de dos móviles: uno con la versión de Android 17 de la propia Google y un Samsung Galaxy S25 Ultra con One UI 8 (Android 16). Solo se guardaron recuentos: anuncios por segundo y número de aparatos, nunca direcciones ni nombres.</p>
+<p>En resumen: los dos móviles cortan los escaneos largos a los 5 minutos, y los dos paran los escaneos sin filtro al apagarse la pantalla. El Android de Google además raciona los escaneos en segundo plano, y el Galaxy no lo hizo. Donde más se diferencian es en qué filtros sobreviven a la pantalla apagada, y esa diferencia rompe sin avisar el escaneo con la pantalla apagada en los Samsung si sigues el consejo que funciona en otros móviles.</p>
+<h2>«Mi escaneo no devuelve nada a los 5 minutos justos»</h2>
+<p><strong>Qué pasa:</strong> un escaneo empezado con <code>startScan</code> entrega resultados con normalidad y, a los 300 segundos exactos, se queda en nada o casi nada. No se llama a <code>onScanFailed</code> y el escaneo sigue contando como activo.</p>
+<p><strong>Por qué:</strong> Android para los escaneos que duran más que un tiempo fijado en cada móvil en <code>device_config</code> (<code>bluetooth/scan_timeout_millis</code>). Los dos móviles que probamos lo tenían en 300000 ms. Puedes leerlo con <code>adb shell device_config get bluetooth scan_timeout_millis</code>.</p>
+<p><strong>Medido:</strong> en el móvil con Android 17, de 24 anuncios por segundo a 0 a los 300 s justos. En el Galaxy, también a los 300 s justos, pero no del todo a cero: de unos 36 por segundo a unos 0,5, de 2 aparatos de 18. En los dos casos, el escaneo ha terminado a efectos prácticos.</p>
+<p><strong>Solución:</strong> para y vuelve a empezar el escaneo tú antes del corte. Nosotros lo reiniciamos cada 240 segundos. Tras el reinicio, el primer anuncio llegó en 29 a 59 ms, así que no se pierde nada.</p>
+<h2>«Reiniciar el escaneo en segundo plano no sirve de nada»</h2>
+<p><strong>Qué pasa:</strong> con la app fuera de la vista, salta tu temporizador, <code>stopScan</code> y <code>startScan</code> funcionan sin error, y no llega ningún resultado.</p>
+<p><strong>Por qué:</strong> desde Android 14, lo que puede hacer un servicio en primer plano depende de los tipos que declara. Con solo <code>connectedDevice</code>, un escaneo reiniciado en segundo plano se acepta y no recibe nada, sin avisar.</p>
+<p><strong>Medido:</strong> con solo <code>connectedDevice</code>, los reinicios no dieron error ni ningún anuncio, con la pantalla encendida o apagada. Con <code>connectedDevice</code> y <code>location</code> juntos, los reinicios funcionaron, también en reposo profundo, con el primer anuncio entre 11 y 94 ms después del reinicio. En el Galaxy, con los dos tipos, reiniciar cada 4 minutos mantuvo el escaneo con la pantalla apagada todo el tiempo que medimos.</p>
+<p><strong>Solución:</strong> declara los dos tipos (<code>foregroundServiceType="connectedDevice|location"</code>) y empieza el servicio con los dos. El precio: mientras el servicio está en marcha, Android indica que la app usa la ubicación, así que explica en la app por qué.</p>
+<h2>«Los resultados se quedan en un goteo a los 6 minutos en segundo plano»</h2>
+<p><strong>Qué pasa:</strong> fuera de la vista, el escaneo va con normalidad y, en un momento preciso, el ritmo cae a un 5 % y se queda ahí.</p>
+<p><strong>Por qué:</strong> Android raciona el escaneo de cada app mientras no está a la vista. Cada modo de escaneo tiene un presupuesto, y al gastarlo el escaneo pasa al ciclo de la pantalla apagada, que escucha unos 512 ms de cada 10,24 s. El registro de Bluetooth de Android, <code>adb shell dumpsys bluetooth_manager</code>, muestra la cuenta de cada app: tiempo y «coste» por modo de escaneo, con <code>LOW_LATENCY</code> al 100 %, <code>BALANCED</code> al 25 % y <code>LOW_POWER</code> al 10 %.</p>
+<p><strong>Medido en el móvil con Android 17:</strong></p>
+<div class="tw"><table><thead><tr><th>Modo de escaneo, app fuera de la vista</th><th>A toda velocidad durante</th><th>Después</th></tr></thead><tbody><tr><td><code>LOW_LATENCY</code></td><td>6 min, a unos 21 por segundo</td><td>1,5 por segundo (un 5 %)</td></tr><tr><td><code>BALANCED</code></td><td>24,5 min, a unos 6 por segundo</td><td>1,2 por segundo</td></tr><tr><td><code>LOW_POWER</code></td><td>Sin límite práctico</td><td></td></tr></tbody></table></div>
+<p>6 minutos al 100 % cuestan lo mismo que 24 minutos al 25 %, así que parece un único presupuesto de unos 6 «minutos a toda velocidad» por hora. Es una deducción nuestra a partir de las cifras, no algo que diga Android.</p>
+<p><strong>En el Galaxy no vimos este cupo.</strong> En <code>LOW_LATENCY</code>, con la pantalla apagada, la app fuera de la vista y filtros por fabricante (ver más abajo), recibió unos 10 anuncios por segundo, estables, durante los 9 minutos completos, con dos reinicios y sin caída a los 6 minutos. Samsung parece gestionar a su manera los escaneos en segundo plano; en Samsung el problema son los filtros, no el reloj.</p>
+<p><strong>Más cosas que vimos:</strong> tener la pantalla encendida no ayuda: fuera de la vista, el tiempo con la pantalla encendida gasta el mismo presupuesto. Traer la app delante 40 segundos no lo recuperó. Con la app a la vista no hay cupo: 9 minutos a 25 por segundo sin caída. Desinstalar y volver a instalar lo reinicia, algo que importa cuando haces pruebas.</p>
+<p><strong>Solución:</strong> no hay forma de evitarlo en segundo plano. Para escaneos largos a toda velocidad, mantén la app a la vista (Observador BLE tiene una pantalla «modo campo» para eso). Si no, usa <code>BALANCED</code> y detecta la caída: nosotros marcamos «recepción reducida» cuando el ritmo cae de golpe, y la app lo nota en menos de 30 segundos.</p>
+<h2>«Con la pantalla apagada no recibo nada»</h2>
+<p><strong>Qué pasa:</strong> se apaga la pantalla y los resultados se cortan del todo, aunque el servicio en primer plano siga en marcha.</p>
+<p><strong>Por qué:</strong> Android no entrega resultados de escaneos sin filtro mientras la pantalla está apagada. Un escaneo con filtros sigue funcionando, y lo que pasa depende de los filtros.</p>
+<p><strong>Medido en el móvil con Android 17</strong>, en ventanas alternas de 2 minutos en el mismo sitio:</p>
+<div class="tw"><table><thead><tr><th>Filtro</th><th>Pantalla apagada: anuncios por segundo</th></tr></thead><tbody><tr><td>Ninguno</td><td>0</td></tr><tr><td>Por tipo de dato del anuncio: flags, nombres, UUID de servicios, datos de servicio, datos de fabricante… (12 tipos)</td><td>Lo mismo que sin filtro y con la pantalla encendida (de 23 a 26)</td></tr><tr><td>Solo datos de fabricante</td><td>Unos 15: pierde todo lo que no manda datos de fabricante</td></tr></tbody></table></div>
+<p><strong>Medido en el Galaxy</strong>, unos 100 segundos por filtro con la pantalla apagada y la app fuera de la vista:</p>
+<div class="tw"><table><thead><tr><th>Filtro</th><th>Pantalla apagada: anuncios por segundo</th></tr></thead><tbody><tr><td>Ninguno</td><td>0</td></tr><tr><td>Los mismos 12 tipos de dato</td><td>0: Samsung trata un filtro por tipo de dato como si no hubiera filtro</td></tr><tr><td>Datos de fabricante de 8 marcas comunes</td><td>Unos 11,5, estables</td></tr></tbody></table></div>
+<p>El propio registro de Bluetooth de Samsung dice la causa: al apagarse la pantalla, su gestor de escaneo (<code>handleScreenOff</code>) para los escaneos que considera sin filtro y no los reanuda hasta que se enciende, aunque la app reinicie el escaneo y Android lo acepte. Un filtro por tipo de dato cuenta como sin filtro. Peor aún: un solo filtro por tipo de dato en una lista de filtros por fabricante hace que todo el escaneo cuente como sin filtro, y también se paran los de fabricante.</p>
+<p><strong>Solución:</strong> los filtros tienen que nombrar a alguien, y en Samsung todos.</p>
+<ul><li><strong>En el Android de Google:</strong> funciona un filtro amplio por tipo de dato. Usa <code>ScanFilter.Builder().setAdvertisingDataType(tipo)</code>, un filtro por tipo (Android 13 o posterior): 0x01, 0x02, 0x03, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x16, 0x19, 0x21 y 0xFF. Casi todos los anuncios llevan al menos uno.</li><li><strong>En Samsung</strong> (<code>Build.MANUFACTURER</code>), no incluyas ni un filtro por tipo de dato. Usa filtros que nombren cada uno a un fabricante (<code>setManufacturerData(id, ByteArray(0), ByteArray(0))</code>), un UUID de servicio o un UUID de datos de servicio. Con 53 filtros así (32 fabricantes, 10 UUID de servicio y 11 de datos de servicio, de Apple, Google y Samsung a Garmin, Tile y Fast Pair), el Galaxy con la pantalla apagada oyó por minuto lo mismo que un escaneo sin filtro con la pantalla encendida, y 25 de las 28 direcciones. Lo que se pierde es lo que no lleva datos de fabricante ni ningún servicio de la lista.</li><li><strong>Vigila el silencio:</strong> si un escaneo que oía varios aparatos deja de oír nada justo al apagarse la pantalla, supón que el móvil lo ha parado, no que la habitación se ha vaciado. Nosotros lo registramos como una pausa, para que el usuario lo vea.</li></ul>
+<p><strong>Una trampa con los filtros por dirección:</strong> filtrar por dirección funcionó con una dirección pública, pero con una dirección aleatoria estática casi no llegó nada: de 3,7 anuncios por segundo sin filtro a 9 en dos minutos. El <code>ScanFilter.Builder().setDeviceAddress(String)</code> público trata la dirección como pública.</p>
+<h2>«Mi temporizador de reinicio llega tarde con la pantalla apagada»</h2>
+<p><strong>Qué pasa:</strong> tu reinicio de 4 minutos llega después del corte de 5, y el escaneo se queda sordo igualmente.</p>
+<p><strong>Por qué:</strong> con la pantalla apagada y sin bloqueo de activación, la CPU duerme y los temporizadores de <code>Handler</code> se retrasan.</p>
+<p><strong>Medido:</strong> sin bloqueo, ventanas de 10 segundos duraron hasta 23. Con un bloqueo parcial, los temporizadores fueron exactos, también en reposo profundo. La diferencia de batería fue demasiado pequeña para distinguirla del ruido de la medida.</p>
+<p><strong>Solución:</strong> mantén un <code>PARTIAL_WAKE_LOCK</code> mientras escaneas. Nosotros lo pedimos de 10 en 10 minutos y lo renovamos, para que una app colgada no lo retenga para siempre.</p>
+<h2>«Otra app hizo que mi escaneo recibiera más»</h2>
+<p>No es un fallo, pero sorprende: la radio es compartida. Mientras nuestra app escaneaba en <code>LOW_POWER</code>, otra app del móvil empezó a escanear en <code>BALANCED</code>, y nuestra recepción subió de 5,3 a 13,7 anuncios por segundo. Si comparas ritmos, comprueba que no haya nada más escaneando (<code>dumpsys bluetooth_manager</code> lista las apps que lo hacen).</p>
+<h2>Lista de comprobación</h2>
+<ul><li>Reinicia el escaneo antes de <code>scan_timeout_millis</code>; cada 4 minutos funciona en los dos móviles.</li><li>Declara el servicio en primer plano como <code>connectedDevice|location</code>.</li><li>Mantén un bloqueo parcial mientras escaneas con la pantalla apagada.</li><li>Con la pantalla apagada, nunca escanees sin filtros. Usa filtros por tipo de dato en el Android de Google, y en Samsung solo filtros que nombren un fabricante o un servicio.</li><li>En el Android de Google, cuenta con el presupuesto por app fuera de la vista: unos 6 minutos por hora en <code>LOW_LATENCY</code> y 24 en <code>BALANCED</code>. Detecta la caída y díselo al usuario.</li><li>No filtres por dirección si la dirección es aleatoria estática.</li></ul>
+<h2>Límites</h2>
+<p>Son medidas en dos móviles y en un sitio, hechas en noviembre y diciembre de 2026. Los fabricantes y las actualizaciones de Android cambian estos valores: lee <code>scan_timeout_millis</code> y la cuenta de <code>dumpsys bluetooth_manager</code> en tus propios móviles. Otros fabricantes (Xiaomi, OnePlus, Oppo…) tienen sus propios gestores de escaneo y pueden comportarse como Samsung o no.</p>
+<p class="note">Observador BLE es gratis en <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=es&amp;referrer=utm_source%3Dguide_android_ble_scan_stops_es">Google Play</a> (Android 13 o posterior; disponible en todo el mundo), con un Pro de pago único para sesiones largas y exportaciones.</p>
+</article>
+<aside class="more"><h2>Para seguir leyendo</h2><ul><li><a href="../../article/es/">Lo que oye un móvil: cinco horas de Bluetooth LE</a></li><li><a href="../../find-lost-earbuds/es/">Cómo encontrar unos auriculares Bluetooth perdidos con un móvil Android</a></li><li><a href="../../export-ble-to-excel/es/">Exportar un escaneo de Bluetooth LE a Excel o CSV</a></li><li><a href="../../scan-ble-beacons/es/">Cómo ver balizas iBeacon y Eddystone con un móvil Android</a></li><li><a href="../../ble-signal-jumps/es/">Por qué la señal Bluetooth del móvil salta aunque nada se mueva</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>

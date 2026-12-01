@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Android BLE scans stop returning results: the 5-minute timeout, the background quota and screen-off scanning, measured</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="Android BLE scan stops returning results? The 5-minute timeout, the background quota and screen-off filters, measured on Google and Samsung phones.">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/android-ble-scan-stops/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/android-ble-scan-stops/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/android-ble-scan-stops/es/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/android-ble-scan-stops/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why Android BLE scans stop returning results: the 5-minute timeout, the background quota and screen-off scanning, measured">
+<meta property="og:description" content="Android BLE scan stops returning results? The 5-minute timeout, the background quota and screen-off filters, measured on Google and Samsung phones.">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/android-ble-scan-stops/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why Android BLE scans stop returning results: the 5-minute timeout, the background quota and screen-off scanning, measured", "description": "Android BLE scan stops returning results? The 5-minute timeout, the background quota and screen-off filters, measured on Google and Samsung phones.", "inLanguage": "en", "datePublished": "2026-12-01", "url": "https://zstars.github.io/ble-observer-site/android-ble-scan-stops/", "about": {"@type": "SoftwareApplication", "name": "BLE Observer", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  p code, li code, td code { overflow-wrap: anywhere; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../">BLE Observer</a> · <a href="es/" hreflang="es">Español</a> · <a href="../privacy/">Privacy policy</a></nav>
+<article>
+<h1>Why Android BLE scans stop returning results: the 5-minute timeout, the background quota and screen-off scanning, measured</h1>
+<p>Your Bluetooth LE scan works on your desk, then stops returning results: after a few minutes, when the app goes to the background, or when the screen turns off. There is no error and no callback. The scan is still "running"; it just never hears anything again.</p>
+<p>We hit every one of these while building BLE Observer, an Android app that records Bluetooth LE advertisements for hours, and measured each one instead of guessing. This article lists the symptoms, what causes them, the numbers, and what fixed them. The measurements come from two phones: one running Google's own build of Android 17, and a Samsung Galaxy S25 Ultra with One UI 8 (Android 16). Only counts were recorded: advertisements per second and numbers of devices, never addresses or names.</p>
+<p>The short version: both phones cut long scans at 5 minutes, and both stop unfiltered scans when the screen turns off. Google's Android also rations scans in the background, which the Galaxy didn't. Where they differ is which filters survive the screen turning off, and that difference silently breaks screen-off scanning on Samsung phones if you follow the advice that works elsewhere.</p>
+<h2>"My scan returns nothing after exactly 5 minutes"</h2>
+<p><strong>What happens:</strong> a scan started with <code>startScan</code> delivers results normally and then, at 300 seconds exactly, drops to nothing or almost nothing. <code>onScanFailed</code> is never called and the scan still counts as active.</p>
+<p><strong>Why:</strong> Android stops scans that run longer than a timeout set per device in <code>device_config</code> (<code>bluetooth/scan_timeout_millis</code>). Both phones we tried had it at 300000 ms. You can read it with <code>adb shell device_config get bluetooth scan_timeout_millis</code>.</p>
+<p><strong>Measured:</strong> on the Android 17 phone, from 24 advertisements per second to 0 at exactly 300 s. On the Galaxy, also at exactly 300 s, but not quite to zero: from about 36 per second to about 0.5, from 2 devices out of 18. Either way, the scan is effectively over.</p>
+<p><strong>Fix:</strong> stop and start the scan yourself before the timeout. We restart every 240 seconds. After a restart, the first advertisement arrived within 29 to 59 ms, so nothing is lost.</p>
+<h2>"Restarting the scan in the background does nothing"</h2>
+<p><strong>What happens:</strong> with the app out of view, your restart timer fires, <code>stopScan</code> and <code>startScan</code> both succeed, and no result ever arrives.</p>
+<p><strong>Why:</strong> since Android 14, what a foreground service may do depends on the types it declares. With only <code>connectedDevice</code>, a scan restarted from the background is accepted and silently gets nothing.</p>
+<p><strong>Measured:</strong> with <code>connectedDevice</code> alone, restarts returned no error and no advertisement, with the screen on or off. With <code>connectedDevice</code> and <code>location</code> together, restarts worked, even in deep idle, with the first advertisement 11 to 94 ms after the restart. On the Galaxy, with both types, restarts every 4 minutes kept the scan going with the screen off for as long as we measured.</p>
+<p><strong>Fix:</strong> declare both types (<code>foregroundServiceType="connectedDevice|location"</code>) and start the service with both. The cost: while the service runs, Android shows that the app is using location, so say why in the app.</p>
+<h2>"Results drop to a trickle after 6 minutes in the background"</h2>
+<p><strong>What happens:</strong> out of view, the scan runs normally and then, at a precise moment, the rate falls to about 5% and stays there.</p>
+<p><strong>Why:</strong> Android rations scanning per app while the app is not visible. Each scan mode has a budget, and once it is spent the scan is downgraded to the screen-off duty cycle, which listens about 512 ms out of every 10.24 s. Android's Bluetooth log, <code>adb shell dumpsys bluetooth_manager</code>, shows the accounting per app: time and "cost" per scan mode, with <code>LOW_LATENCY</code> weighted 100%, <code>BALANCED</code> 25% and <code>LOW_POWER</code> 10%.</p>
+<p><strong>Measured on the Android 17 phone:</strong></p>
+<div class="tw"><table><thead><tr><th>Scan mode, app out of view</th><th>Full speed for</th><th>Then</th></tr></thead><tbody><tr><td><code>LOW_LATENCY</code></td><td>6 min, at about 21 per second</td><td>1.5 per second (about 5%)</td></tr><tr><td><code>BALANCED</code></td><td>24.5 min, at about 6 per second</td><td>1.2 per second</td></tr><tr><td><code>LOW_POWER</code></td><td>No practical limit</td><td></td></tr></tbody></table></div>
+<p>6 minutes at a weight of 100% costs the same as 24 minutes at 25%, so it looks like one budget of about 6 "full-speed minutes" per hour. That is our inference from the numbers, not something Android states.</p>
+<p><strong>On the Galaxy we didn't see this quota.</strong> At <code>LOW_LATENCY</code>, with the screen off, the app out of view and manufacturer filters (see below), it received a steady 10 advertisements per second for the full 9 minutes, through two restarts, with no drop at 6 minutes. Samsung seems to manage background scans its own way; the catch on Samsung is the filters, not the clock.</p>
+<p><strong>What else we saw:</strong> the screen being on doesn't help: out of view, screen-on time spends the same budget. Bringing the app to the front for 40 seconds didn't restore it. With the app in view there is no quota at all: 9 minutes at 25 per second without a drop. Uninstalling and reinstalling resets it, which matters when you test.</p>
+<p><strong>Fix:</strong> there is no way around it from the background. For long scans at full speed, keep the app in view (BLE Observer has a "field mode" screen for that). Otherwise use <code>BALANCED</code> and detect the drop: we flag "reduced reception" when the rate falls sharply, and the app notices within 30 seconds.</p>
+<h2>"With the screen off I get nothing"</h2>
+<p><strong>What happens:</strong> the screen turns off and results stop completely, even though the foreground service is running.</p>
+<p><strong>Why:</strong> Android doesn't deliver unfiltered scan results while the screen is off. A scan with filters keeps working, and what passes depends on the filters.</p>
+<p><strong>Measured on the Android 17 phone</strong>, alternating 2-minute windows in the same place:</p>
+<div class="tw"><table><thead><tr><th>Filter</th><th>Screen off: advertisements per second</th></tr></thead><tbody><tr><td>None</td><td>0</td></tr><tr><td>By advertising data type: flags, names, service UUIDs, service data, manufacturer data… (12 types)</td><td>Same as with no filter and the screen on (23 to 26)</td></tr><tr><td>Manufacturer data only</td><td>About 15: loses everything that doesn't send manufacturer data</td></tr></tbody></table></div>
+<p><strong>Measured on the Galaxy</strong>, about 100 seconds per filter with the screen off and the app out of view:</p>
+<div class="tw"><table><thead><tr><th>Filter</th><th>Screen off: advertisements per second</th></tr></thead><tbody><tr><td>None</td><td>0</td></tr><tr><td>The same 12 data types</td><td>0: Samsung treats a data-type filter as no filter at all</td></tr><tr><td>Manufacturer data for 8 common makers</td><td>About 11.5, steady</td></tr></tbody></table></div>
+<p>Samsung's own Bluetooth log names the cause: when the screen turns off, its scan manager (<code>handleScreenOff</code>) stops scans it considers unfiltered and doesn't resume them until the screen is back on, even if the app restarts the scan and Android accepts it. A data-type filter counts as unfiltered. Worse, one data-type filter in a list of manufacturer filters makes the whole scan count as unfiltered, so the manufacturer filters stop too.</p>
+<p><strong>Fix:</strong> filters have to name someone, and on Samsung they must all do so.</p>
+<ul><li><strong>On Google's Android:</strong> a broad filter by data type works. Use <code>ScanFilter.Builder().setAdvertisingDataType(type)</code>, one filter per type (Android 13 and later): 0x01, 0x02, 0x03, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x16, 0x19, 0x21 and 0xFF. Almost every advertisement carries at least one of them.</li><li><strong>On Samsung</strong> (<code>Build.MANUFACTURER</code>), don't include a single data-type filter. Use filters that each name a manufacturer (<code>setManufacturerData(id, ByteArray(0), ByteArray(0))</code>), a service UUID or a service-data UUID. With 53 such filters (32 manufacturers, 10 service UUIDs and 11 service-data UUIDs, from Apple, Google and Samsung to Garmin, Tile and Fast Pair), the Galaxy with the screen off heard as much per minute as an unfiltered scan with the screen on, and 25 of the 28 addresses. What it misses is whatever carries no manufacturer data and no listed service.</li><li><strong>Watch for silence:</strong> if a scan that was hearing several devices suddenly hears nothing right after the screen turns off, assume the phone stopped it, not that the room emptied. We record that as a pause, so the user sees it.</li></ul>
+<p><strong>A trap with address filters:</strong> filtering by device address worked for a public address, but for a random static address almost nothing came through: from 3.7 advertisements per second without a filter to 9 in two minutes. The public <code>ScanFilter.Builder().setDeviceAddress(String)</code> treats the address as public.</p>
+<h2>"My restart timer fires late with the screen off"</h2>
+<p><strong>What happens:</strong> your 4-minute restart arrives after the 5-minute timeout, and the scan goes deaf anyway.</p>
+<p><strong>Why:</strong> with the screen off and no wake lock, the CPU sleeps and <code>Handler</code> timers drift.</p>
+<p><strong>Measured:</strong> without a wake lock, 10-second windows lasted up to 23 seconds. With a partial wake lock, timers were exact, even in deep idle. The battery difference was too small to tell apart from the noise of the measurement.</p>
+<p><strong>Fix:</strong> hold a <code>PARTIAL_WAKE_LOCK</code> while scanning. We take it 10 minutes at a time and renew it, so a hung app can't keep it forever.</p>
+<h2>"Another app made my scan receive more"</h2>
+<p>Not a bug, but surprising: the radio is shared. While our app scanned in <code>LOW_POWER</code>, another app on the phone started scanning in <code>BALANCED</code>, and our reception rose from 5.3 to 13.7 advertisements per second. When comparing rates, check that nothing else is scanning (<code>dumpsys bluetooth_manager</code> lists the apps that are).</p>
+<h2>Checklist</h2>
+<ul><li>Restart the scan before <code>scan_timeout_millis</code>; every 4 minutes works on both phones.</li><li>Declare the foreground service as <code>connectedDevice|location</code>.</li><li>Hold a partial wake lock while scanning with the screen off.</li><li>With the screen off, never scan without filters. Use data-type filters on Google's Android, and only filters that name a manufacturer or service on Samsung.</li><li>On Google's Android, expect the per-app budget out of view: about 6 minutes per hour at <code>LOW_LATENCY</code>, 24 at <code>BALANCED</code>. Detect the drop and tell the user.</li><li>Don't filter by address for random static addresses.</li></ul>
+<h2>Limits</h2>
+<p>These are measurements on two phones in one place, made in November and December 2026. Phone makers and Android updates change these values: read <code>scan_timeout_millis</code> and the <code>dumpsys bluetooth_manager</code> accounting on your own devices. Other makers (Xiaomi, OnePlus, Oppo…) have their own scan managers and may behave like Samsung or not.</p>
+<p class="note">BLE Observer is free on <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=en&amp;referrer=utm_source%3Dguide_android_ble_scan_stops_en">Google Play</a> (Android 13 or later; available worldwide), with a one-time Pro for long sessions and exports.</p>
+</article>
+<aside class="more"><h2>More to read</h2><ul><li><a href="../article/">What a phone hears: five hours of Bluetooth LE</a></li><li><a href="../find-lost-earbuds/">How to find lost Bluetooth earbuds with an Android phone</a></li><li><a href="../export-ble-to-excel/">Export a Bluetooth LE scan to Excel or CSV</a></li><li><a href="../scan-ble-beacons/">How to scan iBeacon and Eddystone beacons with an Android phone</a></li><li><a href="../ble-signal-jumps/">Why your phone's Bluetooth signal jumps when nothing moves</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>
