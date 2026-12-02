@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find a lost Bluetooth device with an Android phone: watch, tracker, speaker or keyboard</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="Lost a smartwatch, tracker tag, speaker or keyboard nearby? Your Android phone can follow its Bluetooth signal and tell you when you are getting closer.">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/find-bluetooth-device/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/find-bluetooth-device/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/find-bluetooth-device/es/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/find-bluetooth-device/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to find a lost Bluetooth device with an Android phone: watch, tracker, speaker or keyboard">
+<meta property="og:description" content="Lost a smartwatch, tracker tag, speaker or keyboard nearby? Your Android phone can follow its Bluetooth signal and tell you when you are getting closer.">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/find-bluetooth-device/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to find a lost Bluetooth device with an Android phone: watch, tracker, speaker or keyboard", "description": "Lost a smartwatch, tracker tag, speaker or keyboard nearby? Your Android phone can follow its Bluetooth signal and tell you when you are getting closer.", "inLanguage": "en", "datePublished": "2026-12-02", "url": "https://zstars.github.io/ble-observer-site/find-bluetooth-device/", "about": {"@type": "SoftwareApplication", "name": "BLE Observer", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  p code, li code, td code { overflow-wrap: anywhere; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../">BLE Observer</a> · <a href="es/" hreflang="es">Español</a> · <a href="../privacy/">Privacy policy</a></nav>
+<article>
+<h1>How to find a lost Bluetooth device with an Android phone: watch, tracker, speaker or keyboard</h1>
+<p>A smartwatch that came off somewhere in the house, a tracker tag that fell off your keys, a speaker, a mouse or a game controller you can't place. If it still has battery and broadcasts over Bluetooth, your phone can hear it, and the strength of that signal tells you whether you are walking towards it or away from it. This guide explains when that works, what to try first, and how to follow the signal step by step with BLE Observer.</p>
+<h2>First: does it have its own "find" option?</h2>
+<p>Making a device ring is always faster than following a signal. Try these first:</p>
+<ul><li><strong>Wear OS watches (Pixel Watch and others):</strong> the Find Hub app (formerly Find My Device) can make them ring.</li><li><strong>Galaxy Watch, Galaxy Buds and SmartTag:</strong> SmartThings Find, in the SmartThings app.</li><li><strong>Tile:</strong> the Tile app makes it ring when it is within Bluetooth range.</li><li><strong>AirTag and other Apple devices:</strong> Apple's Find My, on an iPhone or at icloud.com/find.</li><li><strong>Tags that work with Find Hub:</strong> the Find Hub app shows them and can make them ring.</li><li><strong>Anything else:</strong> look in the device's own app for an option like "find my device" or "ring".</li></ul>
+<p>If there is no such option, the battery is too low for the network to locate it, or the app can't reach it, read on.</p>
+<h2>What can be found this way, and what can't</h2>
+<p>The phone can only follow a device that is <strong>on and broadcasting Bluetooth Low Energy</strong>. That is almost every modern Bluetooth device, but not all of them, all the time:</p>
+<div class="tw"><table><thead><tr><th>Device</th><th>Usually findable?</th><th>Why</th></tr></thead><tbody><tr><td>Smartwatches and fitness bands</td><td>Yes, while they have battery</td><td>They advertise often, especially when they lose the connection to the phone.</td></tr><tr><td>Tracker tags (Tile, SmartTag, Find Hub tags, AirTag)</td><td>Yes</td><td>Broadcasting is their whole job. Many change their Bluetooth address every few minutes; see the tips below.</td></tr><tr><td>Earbuds</td><td>Usually, out of the case or with it open</td><td>Many stop broadcasting inside a closed case. There is a <a href="../find-lost-earbuds/">separate guide for earbuds</a>.</td></tr><tr><td>Speakers</td><td>While switched on</td><td>Many go silent when they switch off by themselves.</td></tr><tr><td>Keyboards, mice and game controllers</td><td>Only while awake</td><td>They sleep to save battery. Press a key or a button, or turn on pairing mode, and they start broadcasting again.</td></tr><tr><td>Old devices that use only classic Bluetooth</td><td>No</td><td>They only show up while pairing, and the app can't follow them.</td></tr></tbody></table></div>
+<p>Bluetooth reaches a few tens of metres at most, less through walls and floors. If the device is off or out of range, there is nothing to hear.</p>
+<h2>Step by step with BLE Observer</h2>
+<ol><li><strong>Start a session</strong> from the home screen. The free version lasts up to 30 minutes, which is plenty for this.</li><li><strong>Find it in the list:</strong> in the <strong>List</strong> view, tap the magnifying glass and type part of its name or the brand ("Watch", "Galaxy", "Tile", "JBL"…). You can also type the kind of device, such as <strong>watch</strong>, <strong>speaker</strong> or <strong>headphones</strong>.</li><li><strong>Already seen it before?</strong> If you scanned with BLE Observer while the device was nearby, it is in the <strong>Devices</strong> tab. Open it and tap <strong>Find (starts listening)</strong>: it starts a session and the search at once.</li><li><strong>Open the search:</strong> tap the <strong>⋮</strong> menu on its row and choose <strong>Find this device</strong>.</li><li><strong>Hold still for about 15 seconds</strong> while it says "Measuring…". The phone learns how this device's signal varies before it says anything.</li><li><strong>Walk slowly</strong> and watch the word: "Getting closer", "About the same" or "Getting farther". When you change direction, wait a few seconds for the signal to settle.</li><li><strong>Follow the needle</strong> towards <strong>Near</strong>. The green dot on the dial marks the strongest point so far; if you walk away from it, the screen says "You were closer … ago: go back". At "Very close: look within arm's reach", it is right there.</li></ol>
+<figure><img src="find.png" alt="The find screen in BLE Observer, with simulated devices: the needle, the word and the green dot at the strongest point so far." width="540" height="960" loading="lazy"><figcaption>The find screen in BLE Observer, with simulated devices: the needle, the word and the green dot at the strongest point so far.</figcaption></figure>
+<p>Turn on <strong>Sound</strong> to search without looking at the screen: it beeps faster as you get closer, or vibrates if the phone is on silent. The screen stays on while you search.</p>
+<h2>Tips</h2>
+<ul><li><strong>It tells closer or farther, not metres.</strong> Your body, walls and furniture take away a lot of signal. Follow the trend, not an exact number.</li><li><strong>Change height.</strong> A watch under the bed or a tag down the side of the sofa is heard very differently at floor level.</li><li><strong>"Very faint"</strong> means the phone barely hears it: it is far away or behind walls. Try another room.</li><li><strong>Trackers change their address.</strong> When the address you are following goes quiet and a new one of the same kind appears right then, the app offers it ("It may have changed address") or follows it by itself when there is only one.</li><li><strong>Wake it up:</strong> for keyboards, mice and controllers, the moment the device wakes is the moment it becomes findable.</li></ul>
+<h2>What it can't do</h2>
+<p>It can't find devices that are off, out of battery or out of range, and it can't make anything ring. It also can't tell whose a device is: search for your own things.</p>
+<p class="note">BLE Observer is free on <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=en&amp;referrer=utm_source%3Dguide_find_bluetooth_device_en">Google Play</a> (Android 13 or later; available worldwide), with a one-time Pro for long sessions and exports.</p>
+</article>
+<aside class="more"><h2>More to read</h2><ul><li><a href="../article/">What a phone hears: five hours of Bluetooth LE</a></li><li><a href="../find-lost-earbuds/">How to find lost Bluetooth earbuds with an Android phone</a></li><li><a href="../export-ble-to-excel/">Export a Bluetooth LE scan to Excel or CSV</a></li><li><a href="../scan-ble-beacons/">How to scan iBeacon and Eddystone beacons with an Android phone</a></li><li><a href="../ble-signal-jumps/">Why your phone's Bluetooth signal jumps when nothing moves</a></li><li><a href="../android-ble-scan-stops/">Why Android BLE scans stop returning results</a></li><li><a href="../analyse-ble-scan-with-ai/">How to analyse a Bluetooth LE scan with ChatGPT, Claude or Gemini</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>なくしたBluetoothイヤホンをAndroidスマホで探す方法</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="なくしたワイヤレスイヤホンをAndroidスマホで探す方法。Bluetoothの電波の強さから「近づいている」「遠ざかっている」がわかり、ソファの隙間や車の中に落ちたイヤホンの見つけ方を解説します。">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/find-lost-earbuds/ja/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/find-lost-earbuds/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/find-lost-earbuds/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://zstars.github.io/ble-observer-site/find-lost-earbuds/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://zstars.github.io/ble-observer-site/find-lost-earbuds/ja/">
+<link rel="alternate" hreflang="ko" href="https://zstars.github.io/ble-observer-site/find-lost-earbuds/ko/">
+<link rel="alternate" hreflang="id" href="https://zstars.github.io/ble-observer-site/find-lost-earbuds/id/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/find-lost-earbuds/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="なくしたBluetoothイヤホンをAndroidスマホで探す方法">
+<meta property="og:description" content="なくしたワイヤレスイヤホンをAndroidスマホで探す方法。Bluetoothの電波の強さから「近づいている」「遠ざかっている」がわかり、ソファの隙間や車の中に落ちたイヤホンの見つけ方を解説します。">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/find-lost-earbuds/ja/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "なくしたBluetoothイヤホンをAndroidスマホで探す方法", "description": "なくしたワイヤレスイヤホンをAndroidスマホで探す方法。Bluetoothの電波の強さから「近づいている」「遠ざかっている」がわかり、ソファの隙間や車の中に落ちたイヤホンの見つけ方を解説します。", "inLanguage": "ja", "datePublished": "2026-11-22", "url": "https://zstars.github.io/ble-observer-site/find-lost-earbuds/ja/", "about": {"@type": "SoftwareApplication", "name": "BLE Observer", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  p code, li code, td code { overflow-wrap: anywhere; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../../">BLE Observer</a> · <a href="../" hreflang="en">English</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../pt-br/" hreflang="pt-BR">Português</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a> · <a href="../../privacy/">プライバシーポリシー</a></nav>
+<article>
+<h1>なくしたBluetoothイヤホンをAndroidスマホで探す方法</h1>
+<p>イヤホンを家の中や車の中、ソファのクッションの間に落としてしまった。近くにあるはずなのに見つからない。電池が残っていれば、イヤホンはまだBluetoothで電波を発信している可能性が高く、スマホでそれを受信できます。その信号の強さで、近づいているのか遠ざかっているのかがわかります。BLE Observerはそれをメーターと言葉で表示します：「Getting closer」（近づいています）、「About the same」（ほぼ同じ）、「Getting farther」（遠ざかっています）。</p>
+<h2>まずは公式のツールを試す</h2>
+<ul><li><strong>AirPods：</strong> iPhoneのApple「探す」アプリ、またはicloud.com/findで、音を鳴らしたり、最後に検出された場所を確認したりできます。</li><li><strong>Find Hub（旧称「デバイスを探す」）に対応したAndroidのイヤホン</strong>（多くのPixel BudsやGalaxy Budsなど）：Find Hubアプリで音を鳴らせます。</li><li><strong>Galaxy Buds：</strong> SmartThings Findからも探せます。</li><li><strong>イヤホンの専用アプリに「イヤホンを探す」機能がある場合は</strong>、まずそれを使ってください。音を鳴らすのがいちばん早い方法です。</li></ul>
+<p>どれもうまくいかない場合や、イヤホンにその機能がない場合は、この先を読んでください。</p>
+<h2>うまくいく場合といかない場合</h2>
+<p>イヤホンの<strong>電源が入っていて、電波を発信している</strong>ことが条件です。実際には：</p>
+<ul><li><strong>たいていうまくいく：</strong> ケースから出ていて電池が少しでも残っているとき、またはケースが開いているとき。多くのモデルは、スマホに接続されていない間、数秒ごとに自分の存在を知らせています。</li><li><strong>先に接続を切る：</strong> スマホに接続されたままだと、アドバタイズを止めてしまうモデルがあります。Bluetooth設定で接続を解除してください。別のスマホで探す場合は、1台目のBluetoothをオフにしてもかまいませんが、探す側のスマホはオフにしないでください。</li><li><strong>うまくいかない：</strong> 電池切れのとき、また多くのモデルではケースが閉じているとき。受信できるものが何もありません。</li></ul>
+<h2>BLE Observerでの手順</h2>
+<ol><li>ホーム画面から<strong>セッションを開始</strong>します。無料版は最大30分で、これには十分です。</li><li><strong>リストで見つける：</strong> <strong>List</strong>（リスト）ビューで虫眼鏡をタップし、「Buds」やブランド名など、名前の一部を入力します。<strong>earbuds</strong>や<strong>headphones</strong>と入力することもできます。名前を出していなくても、アプリがイヤホンと認識したものが見つかります。</li><li><strong>探索を開く：</strong> その行の <strong>⋮</strong> メニューをタップし、<strong>Find this device</strong>（このデバイスを探す）を選びます。デバイスを開いて<strong>Find this device</strong>ボタンをタップすることもできます。セッションが動いていなければ、そのボタンでセッションが始まります。</li><li><strong>約15秒間、動かずに待ちます</strong>。その間は「Measuring…」（測定中）と表示されます。スマホは何かを表示する前に、このデバイスの信号がどのくらい変動するかを学習します。</li><li><strong>ゆっくり歩きながら</strong>、表示される言葉を見ます。「Getting closer」ならそのまま進み、「Getting farther」なら向きを変えます。方向を変えたら数秒待ってください。信号が落ち着くまで少し時間がかかります。</li><li><strong>針をたどって</strong>、<strong>Near</strong>（近い）側にいちばん大きく振れる場所まで進みます。メーター上の小さな緑の点はそれまでで最も強かった地点を示し、そこから離れると「You were closer … ago: go back」（…前のほうが近かった：戻ってください）と表示されます。「Very close: look within arm's reach」（すぐ近く：手の届く範囲を探してください）と表示されたら、クッションの下、上着のポケット、車のシートの間などを探してください。</li></ol>
+<figure><img src="find.png" alt="BLE Observerの探索画面（シミュレーションのデバイス）：針、言葉、これまでで最も強かった地点を示す緑の点。" width="540" height="960" loading="lazy"><figcaption>BLE Observerの探索画面（シミュレーションのデバイス）：針、言葉、これまでで最も強かった地点を示す緑の点。</figcaption></figure>
+<p>画面を見ていたくない場合は<strong>Sound</strong>（サウンド）をオンにします。近づくほどビープ音が速くなり、スマホがマナーモードのときは振動します。探している間は画面がついたままになり、メーターを長押しするとdBmの数値が表示されます。</p>
+<p><strong>わかるのは近づいたか遠ざかったかで、何メートルかではありません</strong>。体や壁、ソファは信号を大きく弱めます。正確な数値ではなく、傾向を追ってください。</p>
+<h2>コツ</h2>
+<ul><li><strong>スマホを低く持ちます</strong>。床やソファの高さにしてください。信号は高さによって大きく変わります。</li><li><strong>「Very faint」</strong>（とても弱い）は、スマホがかろうじて受信している状態です。遠くにあるか、壁の向こうにあります。別の部屋を試してください。近づくと針が上がります。</li><li><strong>「Not heard for…」</strong>（…の間受信なし）は、発信が止まったか、範囲外にあることを意味します。ケースが手元にあれば開けてみるか、信号が最も強かった場所に戻ってください。</li><li><strong>アドレスの変化：</strong> 一部のイヤホンは、Bluetoothアドレスをときどき変えます。古いアドレスが聞こえなくなるのと同時に同じ種類の新しいアドレスが現れると、アプリは「It may have changed address」（アドレスが変わった可能性があります）と表示してそれを提案するか、候補が1つだけなら自動で追跡します。</li><li><strong>似たデバイスがたくさんある場合も</strong>（AirPodsだらけのオフィスなど）、探索の対象は1つのアドレスです。イヤホンがありそうな方向に歩いたときに針が上がるのが、あなたのイヤホンです。</li></ul>
+<h2>できないこと</h2>
+<p>電源が切れているイヤホンや遠くにあるイヤホンは見つけられません。Bluetoothが届くのはせいぜい数十メートルで、壁越しではさらに短くなります。音を鳴らすことはできず、何メートル離れているかもわかりません。</p>
+<p class="note">BLE Observerは<a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=ja&amp;referrer=utm_source%3Dguide_find_lost_earbuds_ja">Google Play</a>で無料で入手できます（Android 13以降、全世界で提供）。長時間のセッションとエクスポート向けに、買い切りのProがあります。</p>
+</article>
+<aside class="more"><h2>関連記事</h2><ul><li><a href="../../export-ble-to-excel/ja/">BLEスキャン結果をExcel・CSVに書き出す</a></li><li><a href="../../scan-ble-beacons/ja/">iBeacon・Eddystoneをスキャンする</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>

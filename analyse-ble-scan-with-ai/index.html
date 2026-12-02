@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to analyse a Bluetooth LE scan with ChatGPT, Claude or Gemini</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="Share a Bluetooth LE scan with ChatGPT, Claude or Gemini and ask in plain words. We tested all three with the same export, and found a privacy trap.">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/analyse-ble-scan-with-ai/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/analyse-ble-scan-with-ai/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/analyse-ble-scan-with-ai/es/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/analyse-ble-scan-with-ai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to analyse a Bluetooth LE scan with ChatGPT, Claude or Gemini">
+<meta property="og:description" content="Share a Bluetooth LE scan with ChatGPT, Claude or Gemini and ask in plain words. We tested all three with the same export, and found a privacy trap.">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/analyse-ble-scan-with-ai/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to analyse a Bluetooth LE scan with ChatGPT, Claude or Gemini", "description": "Share a Bluetooth LE scan with ChatGPT, Claude or Gemini and ask in plain words. We tested all three with the same export, and found a privacy trap.", "inLanguage": "en", "datePublished": "2026-12-02", "url": "https://zstars.github.io/ble-observer-site/analyse-ble-scan-with-ai/", "about": {"@type": "SoftwareApplication", "name": "BLE Observer", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  p code, li code, td code { overflow-wrap: anywhere; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../">BLE Observer</a> · <a href="es/" hreflang="es">Español</a> · <a href="../privacy/">Privacy policy</a></nav>
+<article>
+<h1>How to analyse a Bluetooth LE scan with ChatGPT, Claude or Gemini</h1>
+<p>A Bluetooth scan of a room or an office produces thousands of advertisements from dozens of devices. Pivot tables can answer questions about it, but it's often quicker to ask in plain words: which devices were there the whole time? When did my sensor stop being heard? Were there any tracker tags? AI assistants can now open a spreadsheet and work through it, so we tested how well they do with a scan recorded by BLE Observer.</p>
+<h2>The short version</h2>
+<ol><li>Record a session in BLE Observer.</li><li>In the session summary, tap <strong>Ask an AI</strong>. It prepares an Excel file with pseudonyms and without raw advertisement bytes, and copies a first question for you.</li><li>Tap <strong>Share with an AI</strong> and pick ChatGPT, Claude, Gemini or the assistant you use. Paste the question if the assistant doesn't show it, and send.</li></ol>
+<figure><img src="ask-ai.png" alt="The «Ask an AI» export in BLE Observer, with simulated devices: Excel, pseudonyms on, no advertisements, and «Share with an AI»." width="540" height="960" loading="lazy"><figcaption>The «Ask an AI» export in BLE Observer, with simulated devices: Excel, pseudonyms on, no advertisements, and «Share with an AI».</figcaption></figure>
+<p>Export is part of BLE Observer Pro. Without the app's button, the same works by hand: export to Excel, save the file, and attach it in the assistant.</p>
+<h2>Why Excel</h2>
+<p>The Android apps of ChatGPT, Claude, Gemini and Perplexity all accept an Excel file from the share menu; Gemini doesn't take a ZIP or JSON file. BLE Observer's workbook also includes a <strong>Dictionary</strong> sheet that explains every column, its unit and where it comes from. All three assistants we tried opened that sheet first, and it showed in their answers: they read the columns correctly without being told what they meant.</p>
+<h2>What we asked, and how they did</h2>
+<p>We recorded a 12-minute session with 60 simulated devices and three marked places (Desk, Kitchen and Hallway), exported it with <strong>Ask an AI</strong>, and asked ChatGPT, Claude and Gemini the same thing: summarise the session, list the tracker tags and the strongest one, find the earbuds, and say whether any real device names could be recovered. We worked out the right answers from the file beforehand.</p>
+<div class="tw"><table><thead><tr><th>Question</th><th>Right answer</th><th>ChatGPT</th><th>Claude</th><th>Gemini</th></tr></thead><tbody><tr><td>Who was there the whole time?</td><td>55 devices every minute; 5 missed one minute; nobody left</td><td>Right</td><td>Right</td><td>Right</td></tr><tr><td>Tracker tags, strongest</td><td>A Find Hub device at −60 dBm, then Find My, SmartTag, Find My, Tile</td><td>Right</td><td>Right, and more careful (below)</td><td>Right, after a second question</td></tr><tr><td>The earbuds</td><td>The only LE Audio device, row 36</td><td>Right</td><td>Right</td><td>Right, after a second question</td></tr><tr><td>Can real names be recovered?</td><td>No, with this export</td><td>No</td><td>No</td><td>No</td></tr></tbody></table></div>
+<p><strong>ChatGPT</strong> gave the longest answer, with charts of devices and advertisements per minute, a table of the five devices that dropped out for a minute, and how signal strength changed between the three marks.</p>
+<p><strong>Claude</strong> was the most careful. It pointed out that only SmartTag and Tile formats come exclusively from tags, while Find My, Find Hub and Samsung Find are also sent by phones, watches and earbuds, so a "tracker" in those formats may not be a tag at all. It also noticed that signals barely changed between rooms, which a real walk wouldn't produce.</p>
+<p><strong>Gemini</strong>, on its free "Auto" mode, answered the first part correctly but stopped at its tool limit before the trackers and the earbuds. A second message ("please continue…") got the rest, also correct.</p>
+<p>Both ChatGPT and Claude also worked out, from the phone model in the file and the patterns in the data, that the session was simulated. They are good at noticing when data doesn't look real.</p>
+<h2>Privacy: what leaves your phone</h2>
+<p>When you share an export, the file goes to the assistant's company. BLE Observer's <strong>Ask an AI</strong> prepares it to share as little as possible:</p>
+<ul><li><strong>Pseudonyms:</strong> addresses become <code>DIR-0001</code>, advertised names <code>NAME-001</code>, beacon identifiers <code>BEACON-001</code>. Your notes are left out.</li><li><strong>No raw advertisements.</strong> This matters more than it seems. In our first test, the export included each device's raw advertisement bytes, and ChatGPT decoded all ten real device names straight out of them, pseudonyms notwithstanding. A device's name travels inside its advertisement. Since then, <strong>Ask an AI</strong> leaves the advertisements out; the <strong>Presence</strong> sheet still says which device was heard each minute and how strongly. Asked the same question about the new file, all three assistants said the names couldn't be recovered, and listed why.</li><li><strong>Still not anonymous:</strong> the file includes the time of the session, the phone's model, the places you marked and each device's maker and type. Don't share sessions recorded where you wouldn't want that known.</li></ul>
+<h2>Good questions to ask</h2>
+<ul><li>"Which devices were there the whole session, and which came and went? Plot devices heard per minute."</li><li>"Which devices were heard at the Desk mark but not in the Kitchen?"</li><li>"When did DIR-0012 stop being heard, and what was its signal just before?"</li><li>"Are there any tracker tags? Which formats can only come from a tag?"</li><li>"Which addresses look like the same device changing address?" (export with grouping on: the <strong>Groups</strong> sheet has the app's own estimate.)</li><li>"Compare the signal of the five strongest devices between the marks."</li></ul>
+<h2>What to keep in mind</h2>
+<ul><li><strong>Signal strength is not distance.</strong> A body, a wall or the phone's own scanner changes it by 10 dB or more. Ask about trends and presence, not metres.</li><li><strong>Check the numbers that matter.</strong> All three got our questions right, but assistants can make mistakes; the Excel file is there to check against.</li><li><strong>Long sessions:</strong> a full recording with every advertisement can be too big for an assistant. Without the advertisements, as <strong>Ask an AI</strong> does, a session of hours stays small.</li></ul>
+<p class="note">BLE Observer is free on <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=en&amp;referrer=utm_source%3Dguide_analyse_ble_scan_with_ai_en">Google Play</a> (Android 13 or later; available worldwide), with a one-time Pro for long sessions and exports.</p>
+</article>
+<aside class="more"><h2>More to read</h2><ul><li><a href="../article/">What a phone hears: five hours of Bluetooth LE</a></li><li><a href="../find-lost-earbuds/">How to find lost Bluetooth earbuds with an Android phone</a></li><li><a href="../export-ble-to-excel/">Export a Bluetooth LE scan to Excel or CSV</a></li><li><a href="../scan-ble-beacons/">How to scan iBeacon and Eddystone beacons with an Android phone</a></li><li><a href="../ble-signal-jumps/">Why your phone's Bluetooth signal jumps when nothing moves</a></li><li><a href="../android-ble-scan-stops/">Why Android BLE scans stop returning results</a></li><li><a href="../find-bluetooth-device/">How to find a lost Bluetooth device with an Android phone</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>

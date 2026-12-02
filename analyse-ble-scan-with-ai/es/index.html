@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo analizar un escaneo de Bluetooth LE con ChatGPT, Claude o Gemini</title>
+<link rel="icon" type="image/png" href="/ble-observer-site/app/icon-512.png">
+<meta name="description" content="Comparte un escaneo de Bluetooth LE con ChatGPT, Claude o Gemini y pregunta con tus palabras. Probamos los tres con la misma exportación, y salió una trampa de privacidad.">
+<link rel="canonical" href="https://zstars.github.io/ble-observer-site/analyse-ble-scan-with-ai/es/">
+<link rel="alternate" hreflang="en" href="https://zstars.github.io/ble-observer-site/analyse-ble-scan-with-ai/">
+<link rel="alternate" hreflang="es" href="https://zstars.github.io/ble-observer-site/analyse-ble-scan-with-ai/es/">
+<link rel="alternate" hreflang="x-default" href="https://zstars.github.io/ble-observer-site/analyse-ble-scan-with-ai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cómo analizar un escaneo de Bluetooth LE con ChatGPT, Claude o Gemini">
+<meta property="og:description" content="Comparte un escaneo de Bluetooth LE con ChatGPT, Claude o Gemini y pregunta con tus palabras. Probamos los tres con la misma exportación, y salió una trampa de privacidad.">
+<meta property="og:url" content="https://zstars.github.io/ble-observer-site/analyse-ble-scan-with-ai/es/">
+<meta property="og:image" content="https://zstars.github.io/ble-observer-site/og-es.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo analizar un escaneo de Bluetooth LE con ChatGPT, Claude o Gemini", "description": "Comparte un escaneo de Bluetooth LE con ChatGPT, Claude o Gemini y pregunta con tus palabras. Probamos los tres con la misma exportación, y salió una trampa de privacidad.", "inLanguage": "es", "datePublished": "2026-12-02", "url": "https://zstars.github.io/ble-observer-site/analyse-ble-scan-with-ai/es/", "about": {"@type": "SoftwareApplication", "name": "Observador BLE", "operatingSystem": "Android 13+", "applicationCategory": "UtilitiesApplication", "url": "https://play.google.com/store/apps/details?id=com.lr.btobserver"}}</script>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1c20; --muted: #5d5f67; --bg: #fbfbfe; --line: #d9dae2; --accent: #0b57d0; --card: #f0f1f6; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e3e3e8; --muted: #a9abb4; --bg: #121317; --line: #33353c; --accent: #a8c7fa; --card: #1d1e23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 16px 3rem; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
+  .tw { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  li { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: .1em .3em; border-radius: 4px; }
+  pre { background: var(--card); border-radius: 10px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+  p code, li code, td code { overflow-wrap: anywhere; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  figure { margin: 1.5rem auto; max-width: 300px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+  figure.wide { max-width: 100%; }
+  figure.wide img { border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  .note { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-top: 2.5rem; }
+  .more { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="muted"><a href="../../#es">Observador BLE</a> · <a href="../" hreflang="en">English</a> · <a href="../../privacy/#es">Política de privacidad</a></nav>
+<article>
+<h1>Cómo analizar un escaneo de Bluetooth LE con ChatGPT, Claude o Gemini</h1>
+<p>Un escaneo de Bluetooth de una habitación o una oficina da miles de anuncios de decenas de aparatos. Las tablas dinámicas responden a preguntas sobre él, pero muchas veces es más rápido preguntar con tus palabras: ¿qué aparatos estuvieron todo el rato? ¿Cuándo dejó de oírse mi sensor? ¿Había algún localizador? Los asistentes de IA ya abren una hoja de cálculo y trabajan con ella, así que probamos qué tal lo hacen con un escaneo grabado con Observador BLE.</p>
+<h2>En resumen</h2>
+<ol><li>Graba una sesión con Observador BLE.</li><li>En el resumen de la sesión, toca <strong>Preguntar a una IA</strong>. Prepara un Excel con seudónimos y sin los bytes de los anuncios, y te copia una primera pregunta.</li><li>Toca <strong>Compartir con una IA</strong> y elige ChatGPT, Claude, Gemini o el asistente que uses. Pega la pregunta si el asistente no la muestra, y envía.</li></ol>
+<figure><img src="ask-ai.png" alt="«Preguntar a una IA» en Observador BLE, con aparatos simulados: Excel, seudónimos activados, sin anuncios y «Compartir con una IA»." width="540" height="960" loading="lazy"><figcaption>«Preguntar a una IA» en Observador BLE, con aparatos simulados: Excel, seudónimos activados, sin anuncios y «Compartir con una IA».</figcaption></figure>
+<p>Exportar es parte de Observador BLE Pro. Sin el botón de la app, se puede hacer a mano: exporta a Excel, guarda el archivo y adjúntalo en el asistente.</p>
+<h2>Por qué Excel</h2>
+<p>Las apps Android de ChatGPT, Claude, Gemini y Perplexity aceptan un Excel desde el menú de compartir; Gemini no acepta un ZIP ni un JSON. El libro de Observador BLE trae además una hoja <strong>Dictionary</strong> que explica cada columna, su unidad y de dónde sale. Los tres asistentes que probamos abrieron esa hoja lo primero, y se notó en sus respuestas: leyeron bien las columnas sin que nadie les dijera qué significaban.</p>
+<h2>Qué preguntamos y cómo les fue</h2>
+<p>Grabamos una sesión de 12 minutos con 60 aparatos simulados y tres lugares marcados (Mesa, Cocina y Pasillo; en el archivo, Desk, Kitchen y Hallway), la exportamos con <strong>Preguntar a una IA</strong> y les hicimos lo mismo a ChatGPT, Claude y Gemini: resumir la sesión, decir qué localizadores había y cuál era el más fuerte, encontrar los auriculares y decir si se podía recuperar algún nombre real. Las respuestas correctas las sacamos antes del propio archivo.</p>
+<div class="tw"><table><thead><tr><th>Pregunta</th><th>Respuesta correcta</th><th>ChatGPT</th><th>Claude</th><th>Gemini</th></tr></thead><tbody><tr><td>¿Quién estuvo todo el rato?</td><td>55 aparatos todos los minutos; 5 faltaron un minuto; nadie se fue</td><td>Bien</td><td>Bien</td><td>Bien</td></tr><tr><td>Localizadores, el más fuerte</td><td>Uno de Find Hub a −60 dBm, luego Find My, SmartTag, Find My y Tile</td><td>Bien</td><td>Bien, y con más cuidado (abajo)</td><td>Bien, tras una segunda pregunta</td></tr><tr><td>Los auriculares</td><td>El único aparato LE Audio, fila 36</td><td>Bien</td><td>Bien</td><td>Bien, tras una segunda pregunta</td></tr><tr><td>¿Se pueden recuperar nombres reales?</td><td>No, con esta exportación</td><td>No</td><td>No</td><td>No</td></tr></tbody></table></div>
+<p><strong>ChatGPT</strong> dio la respuesta más larga, con gráficos de aparatos y anuncios por minuto, una tabla de los cinco aparatos que faltaron un minuto y cómo cambió la señal entre las tres marcas.</p>
+<p><strong>Claude</strong> fue el más cuidadoso. Señaló que solo los formatos SmartTag y Tile vienen siempre de un localizador, mientras que Find My, Find Hub y Samsung Find los mandan también móviles, relojes y auriculares, así que un «localizador» en esos formatos puede no serlo. También notó que la señal apenas cambió entre habitaciones, algo que un paseo real no daría.</p>
+<p><strong>Gemini</strong>, en su modo gratuito «Auto», respondió bien la primera parte, pero se paró en su límite de herramientas antes de los localizadores y los auriculares. Un segundo mensaje («sigue, por favor…») dio el resto, también bien.</p>
+<p>ChatGPT y Claude dedujeron además, por el modelo del móvil que va en el archivo y por los patrones de los datos, que la sesión era simulada. Se les da bien notar cuándo unos datos no parecen reales.</p>
+<h2>Privacidad: qué sale del móvil</h2>
+<p>Al compartir una exportación, el archivo va a la empresa del asistente. <strong>Preguntar a una IA</strong> de Observador BLE lo prepara para compartir lo menos posible:</p>
+<ul><li><strong>Seudónimos:</strong> las direcciones pasan a ser <code>DIR-0001</code>, los nombres anunciados <code>NAME-001</code> y los identificadores de balizas <code>BEACON-001</code>. Tus notas no van.</li><li><strong>Sin los anuncios en bruto.</strong> Importa más de lo que parece. En nuestra primera prueba, la exportación llevaba los bytes de cada anuncio, y ChatGPT sacó de ellos los diez nombres reales de los aparatos, a pesar de los seudónimos: el nombre de un aparato viaja dentro de su anuncio. Desde entonces, <strong>Preguntar a una IA</strong> deja fuera los anuncios; la hoja <strong>Presence</strong> sigue diciendo qué aparato se oyó cada minuto y con qué fuerza. Con el archivo nuevo, los tres asistentes dijeron que los nombres no se podían recuperar, y explicaron por qué.</li><li><strong>Aun así, no es anónimo:</strong> el archivo incluye la hora de la sesión, el modelo del móvil, los lugares que marcaste y el fabricante y el tipo de cada aparato. No compartas sesiones grabadas donde no querrías que eso se supiera.</li></ul>
+<h2>Buenas preguntas</h2>
+<ul><li>«¿Qué aparatos estuvieron toda la sesión y cuáles fueron y vinieron? Haz un gráfico de aparatos oídos por minuto.»</li><li>«¿Qué aparatos se oyeron en la marca Mesa pero no en la Cocina?»</li><li>«¿Cuándo dejó de oírse DIR-0012 y qué señal tenía justo antes?»</li><li>«¿Hay algún localizador? ¿Qué formatos solo pueden venir de un localizador?»</li><li>«¿Qué direcciones parecen el mismo aparato cambiando de dirección?» (exporta con la agrupación activada: la hoja <strong>Groups</strong> trae la estimación de la propia app).</li><li>«Compara la señal de los cinco aparatos más fuertes entre las marcas.»</li></ul>
+<h2>Lo que conviene tener en cuenta</h2>
+<ul><li><strong>La fuerza de la señal no es distancia.</strong> Un cuerpo, una pared o el propio escáner del móvil la cambian 10 dB o más. Pregunta por tendencias y presencia, no por metros.</li><li><strong>Comprueba las cifras que importan.</strong> Los tres acertaron nuestras preguntas, pero los asistentes pueden equivocarse; el Excel está ahí para comprobarlo.</li><li><strong>Sesiones largas:</strong> una grabación completa con todos los anuncios puede ser demasiado grande para un asistente. Sin los anuncios, como hace <strong>Preguntar a una IA</strong>, una sesión de horas sigue siendo pequeña.</li></ul>
+<p class="note">Observador BLE es gratis en <a href="https://play.google.com/store/apps/details?id=com.lr.btobserver&amp;hl=es&amp;referrer=utm_source%3Dguide_analyse_ble_scan_with_ai_es">Google Play</a> (Android 13 o posterior; disponible en todo el mundo), con un Pro de pago único para sesiones largas y exportaciones.</p>
+</article>
+<aside class="more"><h2>Para seguir leyendo</h2><ul><li><a href="../../article/es/">Lo que oye un móvil: cinco horas de Bluetooth LE</a></li><li><a href="../../find-lost-earbuds/es/">Cómo encontrar unos auriculares Bluetooth perdidos con un móvil Android</a></li><li><a href="../../export-ble-to-excel/es/">Exportar un escaneo de Bluetooth LE a Excel o CSV</a></li><li><a href="../../scan-ble-beacons/es/">Cómo ver balizas iBeacon y Eddystone con un móvil Android</a></li><li><a href="../../ble-signal-jumps/es/">Por qué la señal Bluetooth del móvil salta aunque nada se mueva</a></li><li><a href="../../android-ble-scan-stops/es/">Por qué Android deja de entregar resultados de escaneo BLE</a></li><li><a href="../../find-bluetooth-device/es/">Cómo encontrar un aparato Bluetooth perdido con un móvil Android</a></li></ul></aside>
+</main>
+<script>
+// Pass ?ref=… from a post on to the Play link, so Play Console shows where installs came from.
+(function () {
+  var r = new URLSearchParams(location.search).get('ref');
+  if (!r || !/^[a-z0-9_]{1,40}$/.test(r)) return;
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+    a.href = a.href.replace(/utm_source%3D[a-z0-9_]+/, 'utm_source%3D' + r);
+  });
+})();
+</script>
+</body>
+</html>
